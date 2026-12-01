@@ -475,7 +475,7 @@
 .prod_detail_imgs img {
 	display: block;
 	width: 100%;
-	max-width: 420px;
+	max-width: 100%;
 	margin: 0px auto var(--space-md);
 }
 
