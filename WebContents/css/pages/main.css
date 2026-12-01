@@ -239,6 +239,16 @@
 	text-align: center;
 }
 
+/*글자 위치 바꾸기 — 위쪽 / 오른쪽 (기본은 왼쪽 아래)*/
+.main_banner_top {
+	align-items: flex-start;
+}
+
+.main_banner_right {
+	justify-content: flex-end;
+	text-align: right;
+}
+
 .main_banner_copy {
 	display: block;
 }

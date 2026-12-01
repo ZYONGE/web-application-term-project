@@ -15,19 +15,19 @@
         <span class="main_banner_sub">밤샘 공부와 만성 피로에 시달리는 당신을 위해</span>
       </span>
     </a>
-    <a class="main_banner_slide main_banner_tone4" href="${ctx}/product/view?productId=46">
+    <a class="main_banner_slide main_banner_tone4 main_banner_top" href="${ctx}/product/view?productId=46">
       <span class="main_banner_copy"><strong class="main_banner_title">에라이 또 크리스마스<br>방구석에 있어도 건강하게</strong></span>
     </a>
-    <a class="main_banner_slide main_banner_tone3" href="${ctx}/product/view?productId=39">
+    <a class="main_banner_slide main_banner_tone3 main_banner_right" href="${ctx}/product/view?productId=39">
       <span class="main_banner_copy"><strong class="main_banner_title">2027 새해 다짐<br>1포부터 시작</strong></span>
     </a>
-    <a class="main_banner_slide main_banner_tone2" href="${ctx}/notice/view?noticeId=5">
+    <a class="main_banner_slide main_banner_tone2 main_banner_top main_banner_right" href="${ctx}/notice/view?noticeId=5">
       <span class="main_banner_copy"><strong class="main_banner_title">머슬팩 - 추첨 이벤트<br>김민준과 종일 헬스하기</strong></span>
     </a>
     <a class="main_banner_slide main_banner_tone1" href="${ctx}/notice/view?noticeId=6">
       <span class="main_banner_copy"><strong class="main_banner_title">비타민팩 - 추첨 이벤트<br>윤하원과 종일 축구하기</strong></span>
     </a>
-    <a class="main_banner_slide main_banner_tone4" href="${ctx}/notice/view?noticeId=7">
+    <a class="main_banner_slide main_banner_tone4 main_banner_top" href="${ctx}/notice/view?noticeId=7">
       <span class="main_banner_copy"><strong class="main_banner_title">공대생팩 - 추첨 이벤트<br>김지용과 밤샘 프로젝트 개발하기</strong></span>
     </a>
   </div>
