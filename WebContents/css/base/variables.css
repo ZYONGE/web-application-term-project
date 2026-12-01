@@ -14,18 +14,18 @@
 
 :root {
 	/*바탕 · 글자 · 선*/
-	--color-bg: #FAFDFC;            /* 페이지 배경 — 아주 연한 민트 화이트 */
+	--color-bg: #FFFFFF;            /* 페이지 배경 — 흰색 (2026-12-01 민트 톤 제거) */
 	--color-surface: #ffffff;       /* 카드 · 모달 표면 */
-	--color-text: #1A2E2E;          /* 본문 — 틸 기운 먹색 */
-	--color-text-weak: #6B8080;     /* 보조 텍스트 — 틸 그레이 */
+	--color-text: #1A1A1A;          /* 본문 — 검정에 가까운 먹색 */
+	--color-text-weak: #6B6B6B;     /* 보조 텍스트 — 회색 */
 	--color-text-inverse: #ffffff;
-	--color-border: #DDEBE8;        /* 연민트 경계선 */
-	--color-border-strong: #9FC5BF;
+	--color-border: #E6E6E6;        /* 연회색 경계선 */
+	--color-border-strong: #BDBDBD;
 
 	/*역할색 — 필살기 브랜드 (다크틸 #0D5C5C / 볼트옐로우 #FFD540)*/
 	--color-primary: #0D5C5C;       /* 헤더 · 주요 버튼 · 링크 */
 	--color-primary-dark: #084242;  /* 호버 · 푸터 · 강조 배경 */
-	--color-primary-light: #E5F4F1; /* 띠 · 머리줄 · 선택 배경 — 연민트 */
+	--color-primary-light: #F5F5F5; /* 띠 · 머리줄 · 선택 배경 — 연회색 (민트 → 무채색) */
 	--color-accent: #FFD540;        /* CTA 버튼 · 배지 · 하이라이트 — 볼트옐로우 */
 	--color-danger: #E04B4B;        /* 삭제 · 품절 · 에러 */
 	--color-success: #2BA84A;       /* 시너지 배지 */

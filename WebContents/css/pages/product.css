@@ -23,7 +23,8 @@
 	padding-right: var(--space-md);
 	padding-bottom: var(--space-md);
 	padding-left: var(--space-md);
-	background-color: var(--color-primary-light);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
 	border-radius: var(--radius-md);
 }
 
@@ -312,8 +313,8 @@
 .llm_box {
 	margin-bottom: var(--space-md);
 	padding: var(--space-sm) var(--space-md);
-	background-color: var(--color-primary-light);
-	border-left: 4px solid var(--color-primary);
+	background-color: #F3F8FD;       /* AI 요약 — 아주 연한 하늘색 (2026-12-01) */
+	border-left: 4px solid #7FB2E5;
 	border-radius: var(--radius-sm);
 }
 
