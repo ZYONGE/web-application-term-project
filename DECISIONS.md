@@ -54,3 +54,6 @@
 | 11-24 | 김지용 | `WebContents/js/banner.js`<br>`WebContents/js/custom.js` | refactor(js): simplify — custom.js 반복 계산 · URL 문자열 한 번으로, banner.js 중첩 삼항과 중복 ready 검사 정리 |
 | 11-24 | 김지용 | `DECISIONS.md` | 추가: 단순화 커밋 7건(dao · service · llm · model · jsp · css · js)을 결정 이력 표에 기록 |
 | 11-24 | 김지용 | `docs/study/` (12) — `00-overview` · `01-architecture` · `02-db` · `10-기능-*` (6) · `20-simplify` · `30-qna` · `40-script` | 추가: 발표 준비 학습 노트 12개 (개요 · 구조 · DB · 기능별 흐름 · 단순화 · 예상 질문 · 발표 대본) |
+| 11-30 | 윤하원 | `WebContents/images/product/*.png` (38) | 수정: 낱개 상품 대표 이미지를 실제 제품 사진으로 복원 |
+| 12-01 | minjun2388 | `WebContents/upload/sample-track-*.png` (11) | 디자인: 필살기 팩 11종 약국식 실사 패키지 이미지 — 필살기 브랜딩·팩별 SD 캐릭터 |
+| 12-01 | 김지용 | `DECISIONS.md` | 추가: 다른 작업자(윤하원 · minjun2388)의 커밋 2건을 결정 이력 표에 기록 |
