@@ -61,3 +61,4 @@
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css`<br>`sql/data.sql` | 수정: 메인 배너 7개 슬라이드 문구·링크 교체(공대생팩·히키코모리팩·원포올·추첨 이벤트 3종), 배너 이미지·캡슐 장식·라벨 제거, 추첨 이벤트 공지 3건(5~7) 시드 추가 |
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 슬라이드마다 글자 위치를 다르게(왼쪽 아래 · 가운데 · 위 · 오른쪽) — main_banner_top · main_banner_right 추가 |
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 모든 슬라이드 글자를 카드 한가운데로 정렬 — 위치 클래스(main_banner_center · top · right) 제거 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp` | 디자인: 메인 배너 3~7번 슬라이드의 둘째 줄 문구를 작은 글씨(main_banner_sub)로 변경 |
