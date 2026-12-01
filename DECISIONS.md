@@ -63,3 +63,4 @@
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 모든 슬라이드 글자를 카드 한가운데로 정렬 — 위치 클래스(main_banner_center · top · right) 제거 |
 | 12-01 | 김지용 | `WebContents/main/index.jsp` | 디자인: 메인 배너 3~7번 슬라이드의 둘째 줄 문구를 작은 글씨(main_banner_sub)로 변경 |
 | 12-01 | 김지용 | `WebContents/css/pages/main.css` | 디자인: 메인 배너 글자 위치를 카드 한가운데에서 아래쪽 가운데로 변경 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 정리 — 글자 왼쪽 아래 정렬로 통일, 공대생팩을 첫 슬라이드로 옮겨 제목만 하단 정중앙·31px로 표시(main_banner_center), 맞춤 조합 제목을 "내가 원하는 영양소만"으로 축약, 크리스마스 카드 빨강 배경(main_banner_xmas), 추첨 이벤트 작은 문구 확대(main_banner_event) |

@@ -188,14 +188,14 @@
 	}
 }
 
-/*카드 — 정사각형, 둥근 모서리, 글자는 아래쪽 가운데*/
+/*카드 — 정사각형, 둥근 모서리, 글자는 왼쪽 아래 (제목 위 · 작은 문구 아래)*/
 .main_banner_slide {
 	position: relative;
 	display: flex;
 	flex: 0 0 calc((100% - 40px) / 3);
 	align-items: flex-end;
-	justify-content: center;
-	text-align: center;
+	justify-content: flex-start;
+	text-align: left;
 	aspect-ratio: 1 / 1;
 	padding: 32px;
 	overflow: hidden;
@@ -204,6 +204,22 @@
 	border-radius: 28px;
 	box-sizing: border-box;
 	-webkit-user-drag: none;
+}
+
+/*하단 정중앙 정렬 슬라이드 (공대생팩) — 글자를 조금 위로, 제목은 더 크게*/
+.main_banner_center {
+	justify-content: center;
+	text-align: center;
+	padding-bottom: 48px;
+}
+
+.main_banner_center .main_banner_title {
+	font-size: 31px;
+}
+
+/*추첨 이벤트 슬라이드 — 작은 문구를 조금 더 크게*/
+.main_banner_event .main_banner_sub {
+	font-size: 17px;
 }
 
 .main_banner_slide:focus-visible {
@@ -227,6 +243,11 @@
 
 .main_banner_tone4 {
 	background: radial-gradient(circle at 80% 20%, #23514f 0%, transparent 55%), linear-gradient(160deg, #1A2E2E 0%, #0b1c1c 100%);
+}
+
+/*크리스마스 카드 — 크리스마스 빨강*/
+.main_banner_xmas {
+	background: radial-gradient(circle at 80% 20%, #e0453f 0%, transparent 55%), linear-gradient(160deg, #C62828 0%, #8E1414 100%);
 }
 
 /*첫 카드 — 연민트 바탕에 진한 글자*/

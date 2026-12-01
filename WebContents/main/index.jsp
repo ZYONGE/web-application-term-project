@@ -3,19 +3,18 @@
      링크의 productId(47 공대생팩 · 46 히키코모리팩 · 39 원포올) · noticeId(5~7 추첨 이벤트)는 sql/data.sql 기준 --%>
 <section class="main_banner" data-banner aria-roledescription="carousel" aria-label="필살기 기획전">
   <div class="main_banner_track" data-banner-track>
+    <a class="main_banner_slide main_banner_tone1 main_banner_center" href="${ctx}/product/view?productId=47">
+      <span class="main_banner_copy">
+        <strong class="main_banner_title">시즌 기획<br>기말고사를 위한 공대생팩</strong>
+      </span>
+    </a>
     <a class="main_banner_slide main_banner_hero" href="${ctx}/custom">
       <span class="main_banner_copy">
-        <strong class="main_banner_title">내가 원하는 영양소만,<br>하루 1포로</strong>
+        <strong class="main_banner_title">내가 원하는 영양소만</strong>
         <span class="main_banner_sub">함께 먹으면 안 되는 조합은 고르는 즉시 알려 드려요</span>
       </span>
     </a>
-    <a class="main_banner_slide main_banner_tone1" href="${ctx}/product/view?productId=47">
-      <span class="main_banner_copy">
-        <strong class="main_banner_title">시즌 기획<br>기말고사를 위한 공대생팩</strong>
-        <span class="main_banner_sub">밤샘 공부와 만성 피로에 시달리는 당신을 위해</span>
-      </span>
-    </a>
-    <a class="main_banner_slide main_banner_tone4" href="${ctx}/product/view?productId=46">
+    <a class="main_banner_slide main_banner_xmas" href="${ctx}/product/view?productId=46">
       <span class="main_banner_copy">
         <strong class="main_banner_title">에라이 또 크리스마스</strong>
         <span class="main_banner_sub">방구석에 있어도 건강하게</span>
@@ -27,19 +26,19 @@
         <span class="main_banner_sub">1포부터 시작</span>
       </span>
     </a>
-    <a class="main_banner_slide main_banner_tone2" href="${ctx}/notice/view?noticeId=5">
+    <a class="main_banner_slide main_banner_tone2 main_banner_event" href="${ctx}/notice/view?noticeId=5">
       <span class="main_banner_copy">
         <strong class="main_banner_title">머슬팩 - 추첨 이벤트</strong>
         <span class="main_banner_sub">김민준과 종일 헬스하기</span>
       </span>
     </a>
-    <a class="main_banner_slide main_banner_tone1" href="${ctx}/notice/view?noticeId=6">
+    <a class="main_banner_slide main_banner_tone1 main_banner_event" href="${ctx}/notice/view?noticeId=6">
       <span class="main_banner_copy">
         <strong class="main_banner_title">비타민팩 - 추첨 이벤트</strong>
         <span class="main_banner_sub">윤하원과 종일 축구하기</span>
       </span>
     </a>
-    <a class="main_banner_slide main_banner_tone4" href="${ctx}/notice/view?noticeId=7">
+    <a class="main_banner_slide main_banner_tone4 main_banner_event" href="${ctx}/notice/view?noticeId=7">
       <span class="main_banner_copy">
         <strong class="main_banner_title">공대생팩 - 추첨 이벤트</strong>
         <span class="main_banner_sub">김지용과 밤샘 프로젝트 개발하기</span>
