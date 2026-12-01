@@ -188,12 +188,12 @@
 	}
 }
 
-/*카드 — 정사각형, 둥근 모서리, 글자는 한가운데*/
+/*카드 — 정사각형, 둥근 모서리, 글자는 아래쪽 가운데*/
 .main_banner_slide {
 	position: relative;
 	display: flex;
 	flex: 0 0 calc((100% - 40px) / 3);
-	align-items: center;
+	align-items: flex-end;
 	justify-content: center;
 	text-align: center;
 	aspect-ratio: 1 / 1;
