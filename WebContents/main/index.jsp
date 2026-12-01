@@ -1,41 +1,47 @@
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ include file="../common/header.jsp" %>
-<%-- 기획전 배너 — 둥근 정사각형 카드 3장씩. 마우스로 끌거나 화살표로 넘긴다 (js/banner.js) --%>
+<%-- 기획전 배너 — 둥근 정사각형 카드 3장씩. 마우스로 끌거나 화살표로 넘긴다 (js/banner.js)
+     링크의 productId(47 공대생팩 · 46 히키코모리팩 · 39 원포올) · noticeId(5~7 추첨 이벤트)는 sql/data.sql 기준 --%>
 <section class="main_banner" data-banner aria-roledescription="carousel" aria-label="필살기 기획전">
   <div class="main_banner_track" data-banner-track>
-    <a class="main_banner_slide main_banner_hero" href="${ctx}/custom">
-      <span class="main_banner_label">조합 맞추기</span>
+    <a class="main_banner_slide main_banner_tone1 main_banner_center" href="${ctx}/product/view?productId=47">
       <span class="main_banner_copy">
-        <strong class="main_banner_title">나에게 필요한 영양소만<br>하루 1포로</strong>
+        <strong class="main_banner_title">시즌 기획<br>기말고사를 위한 공대생팩</strong>
+      </span>
+    </a>
+    <a class="main_banner_slide main_banner_hero" href="${ctx}/custom">
+      <span class="main_banner_copy">
+        <strong class="main_banner_title">내가 원하는 영양소만</strong>
         <span class="main_banner_sub">함께 먹으면 안 되는 조합은 고르는 즉시 알려 드려요</span>
       </span>
     </a>
-    <c:forEach var="p" items="${tracks}" varStatus="st">
-      <a class="main_banner_slide main_banner_tone${st.index % 3 + 1}" href="${ctx}/product/view?productId=${p.productId}">
-        <span class="main_banner_label">필살기 팩</span>
-        <span class="main_banner_copy">
-          <strong class="main_banner_title"><c:out value="${p.name}" /><br>1포 <fmt:formatNumber value="${p.price}" pattern="#,##0" />원</strong>
-          <span class="main_banner_sub">
-            구성 ${fn:length(p.trackItems)}종
-            <c:if test="${p.itemPriceSum > p.price}"> · 낱개보다 <fmt:formatNumber value="${(p.itemPriceSum - p.price) * 100 / p.itemPriceSum}" pattern="0" />% 저렴</c:if>
-          </span>
-        </span>
-      </a>
-    </c:forEach>
-    <c:if test="${not empty newProducts}">
-      <a class="main_banner_slide main_banner_tone4" href="${ctx}/product/list?type=SINGLE">
-        <span class="main_banner_label">신상품</span>
-        <span class="main_banner_copy">
-          <strong class="main_banner_title">새로 들어온 영양제<br><c:out value="${newProducts[0].name}" /></strong>
-          <span class="main_banner_sub">낱개 영양제 ${fn:length(newProducts)}종 새로 입고</span>
-        </span>
-      </a>
-    </c:if>
-    <a class="main_banner_slide main_banner_tone3" href="${ctx}/product/list?type=TRACK">
-      <span class="main_banner_label">전체보기</span>
+    <a class="main_banner_slide main_banner_xmas" href="${ctx}/product/view?productId=46">
       <span class="main_banner_copy">
-        <strong class="main_banner_title">필살기 팩 전체<br>한눈에 비교하기</strong>
-        <span class="main_banner_sub">여러 영양제를 1포에 미리 묶었어요</span>
+        <strong class="main_banner_title">에라이 또 크리스마스</strong>
+        <span class="main_banner_sub">방구석에 있어도 건강하게</span>
+      </span>
+    </a>
+    <a class="main_banner_slide main_banner_tone3" href="${ctx}/product/view?productId=39">
+      <span class="main_banner_copy">
+        <strong class="main_banner_title">2027 새해 다짐</strong>
+        <span class="main_banner_sub">1포부터 시작</span>
+      </span>
+    </a>
+    <a class="main_banner_slide main_banner_tone2 main_banner_event" href="${ctx}/notice/view?noticeId=5">
+      <span class="main_banner_copy">
+        <strong class="main_banner_title">머슬팩 - 추첨 이벤트</strong>
+        <span class="main_banner_sub">김민준과 종일 헬스하기</span>
+      </span>
+    </a>
+    <a class="main_banner_slide main_banner_tone1 main_banner_event" href="${ctx}/notice/view?noticeId=6">
+      <span class="main_banner_copy">
+        <strong class="main_banner_title">비타민팩 - 추첨 이벤트</strong>
+        <span class="main_banner_sub">윤하원과 종일 축구하기</span>
+      </span>
+    </a>
+    <a class="main_banner_slide main_banner_tone4 main_banner_event" href="${ctx}/notice/view?noticeId=7">
+      <span class="main_banner_copy">
+        <strong class="main_banner_title">공대생팩 - 추첨 이벤트</strong>
+        <span class="main_banner_sub">김지용과 밤샘 프로젝트 개발하기</span>
       </span>
     </a>
   </div>

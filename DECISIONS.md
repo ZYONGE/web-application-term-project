@@ -54,3 +54,16 @@
 | 11-24 | 김지용 | `WebContents/js/banner.js`<br>`WebContents/js/custom.js` | refactor(js): simplify — custom.js 반복 계산 · URL 문자열 한 번으로, banner.js 중첩 삼항과 중복 ready 검사 정리 |
 | 11-24 | 김지용 | `DECISIONS.md` | 추가: 단순화 커밋 7건(dao · service · llm · model · jsp · css · js)을 결정 이력 표에 기록 |
 | 11-24 | 김지용 | `docs/study/` (12) — `00-overview` · `01-architecture` · `02-db` · `10-기능-*` (6) · `20-simplify` · `30-qna` · `40-script` | 추가: 발표 준비 학습 노트 12개 (개요 · 구조 · DB · 기능별 흐름 · 단순화 · 예상 질문 · 발표 대본) |
+| 11-30 | 윤하원 | `WebContents/images/product/*.png` (38) | 수정: 낱개 상품 대표 이미지를 실제 제품 사진으로 복원 |
+| 12-01 | minjun2388 | `WebContents/upload/sample-track-*.png` (11) | 디자인: 필살기 팩 11종 약국식 실사 패키지 이미지 — 필살기 브랜딩·팩별 SD 캐릭터 |
+| 12-01 | 김지용 | `DECISIONS.md` | 추가: 다른 작업자(윤하원 · minjun2388)의 커밋 2건을 결정 이력 표에 기록 |
+| 12-01 | 김지용 | `WebContents/images/product/track-*.png` (11)<br>`WebContents/upload/sample-track-*.png` (삭제 11) | 수정: 트랙 대표 이미지를 upload/ 의 새 패키지 이미지로 교체하고 기존 이미지 폐기 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css`<br>`sql/data.sql` | 수정: 메인 배너 7개 슬라이드 문구·링크 교체(공대생팩·히키코모리팩·원포올·추첨 이벤트 3종), 배너 이미지·캡슐 장식·라벨 제거, 추첨 이벤트 공지 3건(5~7) 시드 추가 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 슬라이드마다 글자 위치를 다르게(왼쪽 아래 · 가운데 · 위 · 오른쪽) — main_banner_top · main_banner_right 추가 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 모든 슬라이드 글자를 카드 한가운데로 정렬 — 위치 클래스(main_banner_center · top · right) 제거 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp` | 디자인: 메인 배너 3~7번 슬라이드의 둘째 줄 문구를 작은 글씨(main_banner_sub)로 변경 |
+| 12-01 | 김지용 | `WebContents/css/pages/main.css` | 디자인: 메인 배너 글자 위치를 카드 한가운데에서 아래쪽 가운데로 변경 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 정리 — 글자 왼쪽 아래 정렬로 통일, 공대생팩을 첫 슬라이드로 옮겨 제목만 하단 정중앙·31px로 표시(main_banner_center), 맞춤 조합 제목을 "내가 원하는 영양소만"으로 축약, 크리스마스 카드 빨강 배경(main_banner_xmas), 추첨 이벤트 작은 문구 확대(main_banner_event) |
+| 12-01 | 김지용 | `.gitignore` | 추가: .gitignore 에 devcheck 진단 기록 폴더(.devcheck/) 제외 |
+| 12-01 | 김지용 | `WebContents/js/banner.js`<br>`WebContents/css/pages/main.css` | 개선: 메인 배너 devcheck 반영 — 끌기 후 Enter 클릭 무시·pointercancel 수정, 카운터를 멈춤 자리 기준(01 | 05)으로, 카드별 낭독기 위치 라벨·aria-live 추가, 안 쓰는 CSS·낡은 주석 정리 |
+| 12-01 | 김지용 | `CLAUDE.md`<br>`docs/CLAUDE.md`<br>`docs/CRUD.md`<br>`docs/ERD.md`<br>`docs/STATUS.md`<br>`docs/tracks/` (삭제 4) | 삭제: 사용하지 않는 에이전트 안내·트랙 문서 9개 (CLAUDE.md · docs/CLAUDE.md · docs/CRUD.md · docs/ERD.md · docs/STATUS.md · docs/tracks/*.md) |

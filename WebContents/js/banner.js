@@ -3,7 +3,7 @@
     - 마우스로 끌어서 넘긴다. 놓으면 끈 방향의 카드에 맞춰 멈춘다 (터치는 브라우저 스와이프 + CSS 스냅)
     - 이전 · 다음 버튼, ← → 키. 끝에서 다음을 누르면 처음으로 돌아간다
     - 4초마다 자동으로 한 장씩 넘긴다. 멈춤 버튼 · 마우스 올림 · 키보드 포커스 중에는 쉰다
-    - 진행 막대와 "01 | 07" 표시는 스크롤 위치를 따라간다
+    - 진행 막대와 "01 | 05" 표시는 스크롤 위치를 따라간다 (카드 7장이 3장씩 보이면 멈출 자리는 5곳)
 */
 (function () {
 	"use strict";
@@ -32,7 +32,12 @@
 		var moved = false;
 		var settle = null;
 
-		root.querySelector("[data-banner-total]").textContent = pad(total);
+		var totalEl = root.querySelector("[data-banner-total]");
+
+		/* 화면 낭독기용 — 카드 이름 앞에 "n / 전체" 위치를 붙인다 */
+		for (var k = 0; k < total; k++) {
+			slides[k].setAttribute("aria-label", (k + 1) + " / " + total + " " + slides[k].innerText.replace(/\s+/g, " ").trim());
+		}
 
 		/* 카드 한 장 + 간격 */
 		function step() {
@@ -74,7 +79,9 @@
 			var ratio = range > 0 ? track.scrollLeft / range : 0;
 			thumb.style.width = visible * 100 + "%";
 			thumb.style.left = ratio * (1 - visible) * 100 + "%";
-			now.textContent = pad(Math.min(total, current() + 1));
+			/* 현재 자리 | 전체 자리 — 카드 수가 아니라 멈출 수 있는 자리 수라서 끝까지 넘기면 마지막 번호가 된다 */
+			now.textContent = pad(current() + 1);
+			totalEl.textContent = pad(maxIndex() + 1);
 		}
 
 		/* 자동 넘김 */
@@ -96,6 +103,8 @@
 			paused = value;
 			root.classList.toggle("is_paused", paused);
 			pauseBtn.setAttribute("aria-pressed", String(paused));
+			/* 자동으로 넘어가는 동안은 낭독기가 매번 읽지 않게, 멈췄을 때만 바뀐 카드를 알린다 */
+			track.setAttribute("aria-live", paused ? "polite" : "off");
 			pauseBtn.setAttribute("aria-label", paused ? "자동 넘김 다시 시작" : "자동 넘김 멈춤");
 			start();
 		}
@@ -135,7 +144,22 @@
 				/* 조금만 끌어도 끈 방향으로 한 장 넘어가게 */
 				var pos = track.scrollLeft / step();
 				go(dx < 0 ? Math.ceil(pos - 0.15) : Math.floor(pos + 0.15), false);
+				/* 바로 뒤 클릭 한 번만 막고 푼다 — 트랙 밖에서 놓아 클릭이 안 오면 다음 Enter 가 막히던 문제 */
+				setTimeout(function () {
+					moved = false;
+				}, 0);
 			}
+			start();
+		});
+
+		/* 끌기 도중 브라우저가 포인터를 취소하면 끌기 상태를 풀고 자동 넘김을 다시 켠다 */
+		window.addEventListener("pointercancel", function () {
+			if (!drag) {
+				return;
+			}
+			drag = null;
+			moved = false;
+			track.classList.remove("is_dragging");
 			start();
 		});
 

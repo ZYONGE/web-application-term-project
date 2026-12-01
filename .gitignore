@@ -50,3 +50,6 @@ WebContents/upload/*
 *.tmp
 *.bak
 *.swp
+
+# devcheck 진단 기록 (로컬 전용)
+.devcheck/

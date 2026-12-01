@@ -2,7 +2,7 @@
 
 /*
   메인 페이지 — 소유 접두어: main_* (DECISIONS.md D-09)
-  사용 중: main_custom · main_notice · main_track · main_new (main.jsp) / main_maintenance (maintenance.jsp)
+  사용 중: main_banner_* · main_notice · main_track · main_new (main/index.jsp) / main_maintenance (maintenance.jsp)
 
   순서: 기획전 배너(main_banner) → 트랙 패키지 → 새로 들어온 영양제 → 공지(맨 아래)
   main_custom(넓은 띠)은 목업 main.html 에서만 쓴다
@@ -188,9 +188,8 @@
 	}
 }
 
-/*카드 — 정사각형, 둥근 모서리, 글자는 왼쪽 아래*/
+/*카드 — 정사각형, 둥근 모서리, 글자는 왼쪽 아래 (제목 위 · 작은 문구 아래)*/
 .main_banner_slide {
-	position: relative;
 	display: flex;
 	flex: 0 0 calc((100% - 40px) / 3);
 	align-items: flex-end;
@@ -204,114 +203,54 @@
 	-webkit-user-drag: none;
 }
 
+/*하단 정중앙 정렬 슬라이드 (공대생팩) — 글자를 조금 위로, 제목은 더 크게*/
+.main_banner_center {
+	justify-content: center;
+	text-align: center;
+	padding-bottom: 48px;
+}
+
+.main_banner_center .main_banner_title {
+	font-size: 31px;
+}
+
+/*추첨 이벤트 슬라이드 — 작은 문구를 조금 더 크게*/
+.main_banner_event .main_banner_sub {
+	font-size: 17px;
+}
+
 .main_banner_slide:focus-visible {
 	outline: 3px solid var(--color-accent);
 	outline-offset: -3px;
 }
 
-/*캡슐 장식 — 두 색 알약 두 개를 비스듬히*/
-.main_banner_slide::before,
-.main_banner_slide::after {
-	content: "";
-	position: absolute;
-	border-radius: 999px;
-	transition: transform 0.4s ease;
-}
-
-.main_banner_slide::before {
-	top: 14%;
-	right: -6%;
-	width: 62%;
-	height: 21%;
-	background: linear-gradient(90deg, var(--banner-pill-a) 50%, var(--banner-pill-b) 50%);
-	transform: rotate(-32deg);
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-}
-
-.main_banner_slide::after {
-	top: 6%;
-	right: 34%;
-	width: 26%;
-	height: 9%;
-	background: linear-gradient(90deg, var(--banner-pill-b) 50%, var(--banner-pill-a) 50%);
-	opacity: 0.85;
-	transform: rotate(24deg);
-}
-
-.main_banner_slide:hover::before {
-	transform: rotate(-28deg) scale(1.06);
-}
-
-.main_banner_slide:hover::after {
-	transform: rotate(30deg) scale(1.08);
-}
-
-/*톤 — 다크틸 / 틸 / 볼트옐로우(먹색 글자) / 딥틸*/
+/*톤 — 다크틸 / 틸 / 볼트옐로우(먹색 글자) / 딥틸 (이미지 없이 그라데이션만)*/
 .main_banner_tone1 {
-	--banner-pill-a: var(--color-accent);
-	--banner-pill-b: #ffffff;
 	background: radial-gradient(circle at 80% 20%, #1f7a72 0%, transparent 55%), linear-gradient(160deg, #0D5C5C 0%, #063838 100%);
 }
 
 .main_banner_tone2 {
-	--banner-pill-a: #ffffff;
-	--banner-pill-b: #0D5C5C;
 	background: radial-gradient(circle at 75% 25%, #7cc8b9 0%, transparent 55%), linear-gradient(160deg, #3d9c8e 0%, #11625e 100%);
 }
 
 .main_banner_tone3 {
-	--banner-pill-a: #0D5C5C;
-	--banner-pill-b: #ffffff;
 	color: var(--color-text);
 	background: radial-gradient(circle at 80% 15%, #fff1b8 0%, transparent 55%), linear-gradient(160deg, #FFE27A 0%, #FFC929 100%);
 }
 
 .main_banner_tone4 {
-	--banner-pill-a: #E5F4F1;
-	--banner-pill-b: var(--color-accent);
 	background: radial-gradient(circle at 80% 20%, #23514f 0%, transparent 55%), linear-gradient(160deg, #1A2E2E 0%, #0b1c1c 100%);
 }
 
-/*첫 카드 — 히어로 일러스트(오른쪽 끝)를 위쪽에 두고 아래는 연민트로 흐리게 이어 글자 자리를 만든다*/
+/*크리스마스 카드 — 크리스마스 빨강*/
+.main_banner_xmas {
+	background: radial-gradient(circle at 80% 20%, #e0453f 0%, transparent 55%), linear-gradient(160deg, #C62828 0%, #8E1414 100%);
+}
+
+/*맞춤 조합 카드 — 연민트 바탕에 진한 글자*/
 .main_banner_hero {
 	color: var(--color-primary-dark);
-	background:
-		linear-gradient(to bottom, rgba(229, 244, 241, 0) 40%, var(--color-primary-light) 64%),
-		url('../../images/banner_hero.png') right top / 190% auto no-repeat,
-		var(--color-primary-light);
-}
-
-.main_banner_hero::before,
-.main_banner_hero::after {
-	content: none;
-}
-
-/*글자가 장식 위에 오도록*/
-.main_banner_copy,
-.main_banner_label {
-	position: relative;
-	z-index: 1;
-}
-
-.main_banner_label {
-	position: absolute;
-	top: 28px;
-	left: 32px;
-	padding: 4px 12px;
-	font-size: 12px;
-	font-weight: bold;
-	letter-spacing: 0.5px;
-	background-color: rgba(255, 255, 255, 0.2);
-	border-radius: 999px;
-}
-
-.main_banner_tone3 .main_banner_label,
-.main_banner_hero .main_banner_label {
-	background-color: rgba(13, 92, 92, 0.12);
-}
-
-.main_banner_copy {
-	display: block;
+	background: var(--color-primary-light);
 }
 
 .main_banner_title {
