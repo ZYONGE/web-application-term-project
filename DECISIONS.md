@@ -66,3 +66,4 @@
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 정리 — 글자 왼쪽 아래 정렬로 통일, 공대생팩을 첫 슬라이드로 옮겨 제목만 하단 정중앙·31px로 표시(main_banner_center), 맞춤 조합 제목을 "내가 원하는 영양소만"으로 축약, 크리스마스 카드 빨강 배경(main_banner_xmas), 추첨 이벤트 작은 문구 확대(main_banner_event) |
 | 12-01 | 김지용 | `.gitignore` | 추가: .gitignore 에 devcheck 진단 기록 폴더(.devcheck/) 제외 |
 | 12-01 | 김지용 | `WebContents/js/banner.js`<br>`WebContents/css/pages/main.css` | 개선: 메인 배너 devcheck 반영 — 끌기 후 Enter 클릭 무시·pointercancel 수정, 카운터를 멈춤 자리 기준(01 | 05)으로, 카드별 낭독기 위치 라벨·aria-live 추가, 안 쓰는 CSS·낡은 주석 정리 |
+| 12-01 | 김지용 | `CLAUDE.md`<br>`docs/CLAUDE.md`<br>`docs/CRUD.md`<br>`docs/ERD.md`<br>`docs/STATUS.md`<br>`docs/tracks/` (삭제 4) | 삭제: 사용하지 않는 에이전트 안내·트랙 문서 9개 (CLAUDE.md · docs/CLAUDE.md · docs/CRUD.md · docs/ERD.md · docs/STATUS.md · docs/tracks/*.md) |
