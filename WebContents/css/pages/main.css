@@ -2,7 +2,7 @@
 
 /*
   메인 페이지 — 소유 접두어: main_* (DECISIONS.md D-09)
-  사용 중: main_custom · main_notice · main_track · main_new (main.jsp) / main_maintenance (maintenance.jsp)
+  사용 중: main_banner_* · main_notice · main_track · main_new (main/index.jsp) / main_maintenance (maintenance.jsp)
 
   순서: 기획전 배너(main_banner) → 트랙 패키지 → 새로 들어온 영양제 → 공지(맨 아래)
   main_custom(넓은 띠)은 목업 main.html 에서만 쓴다
@@ -190,12 +190,9 @@
 
 /*카드 — 정사각형, 둥근 모서리, 글자는 왼쪽 아래 (제목 위 · 작은 문구 아래)*/
 .main_banner_slide {
-	position: relative;
 	display: flex;
 	flex: 0 0 calc((100% - 40px) / 3);
 	align-items: flex-end;
-	justify-content: flex-start;
-	text-align: left;
 	aspect-ratio: 1 / 1;
 	padding: 32px;
 	overflow: hidden;
@@ -250,14 +247,10 @@
 	background: radial-gradient(circle at 80% 20%, #e0453f 0%, transparent 55%), linear-gradient(160deg, #C62828 0%, #8E1414 100%);
 }
 
-/*첫 카드 — 연민트 바탕에 진한 글자*/
+/*맞춤 조합 카드 — 연민트 바탕에 진한 글자*/
 .main_banner_hero {
 	color: var(--color-primary-dark);
 	background: var(--color-primary-light);
-}
-
-.main_banner_copy {
-	display: block;
 }
 
 .main_banner_title {
