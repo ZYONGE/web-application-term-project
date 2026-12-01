@@ -60,3 +60,4 @@
 | 12-01 | 김지용 | `WebContents/images/product/track-*.png` (11)<br>`WebContents/upload/sample-track-*.png` (삭제 11) | 수정: 트랙 대표 이미지를 upload/ 의 새 패키지 이미지로 교체하고 기존 이미지 폐기 |
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css`<br>`sql/data.sql` | 수정: 메인 배너 7개 슬라이드 문구·링크 교체(공대생팩·히키코모리팩·원포올·추첨 이벤트 3종), 배너 이미지·캡슐 장식·라벨 제거, 추첨 이벤트 공지 3건(5~7) 시드 추가 |
 | 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 슬라이드마다 글자 위치를 다르게(왼쪽 아래 · 가운데 · 위 · 오른쪽) — main_banner_top · main_banner_right 추가 |
+| 12-01 | 김지용 | `WebContents/main/index.jsp`<br>`WebContents/css/pages/main.css` | 디자인: 메인 배너 모든 슬라이드 글자를 카드 한가운데로 정렬 — 위치 클래스(main_banner_center · top · right) 제거 |

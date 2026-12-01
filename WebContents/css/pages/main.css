@@ -188,12 +188,14 @@
 	}
 }
 
-/*카드 — 정사각형, 둥근 모서리, 글자는 왼쪽 아래*/
+/*카드 — 정사각형, 둥근 모서리, 글자는 한가운데*/
 .main_banner_slide {
 	position: relative;
 	display: flex;
 	flex: 0 0 calc((100% - 40px) / 3);
-	align-items: flex-end;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
 	aspect-ratio: 1 / 1;
 	padding: 32px;
 	overflow: hidden;
@@ -231,22 +233,6 @@
 .main_banner_hero {
 	color: var(--color-primary-dark);
 	background: var(--color-primary-light);
-}
-
-/*가운데 정렬 카드*/
-.main_banner_center {
-	justify-content: center;
-	text-align: center;
-}
-
-/*글자 위치 바꾸기 — 위쪽 / 오른쪽 (기본은 왼쪽 아래)*/
-.main_banner_top {
-	align-items: flex-start;
-}
-
-.main_banner_right {
-	justify-content: flex-end;
-	text-align: right;
 }
 
 .main_banner_copy {
