@@ -57,3 +57,4 @@
 | 11-30 | 윤하원 | `WebContents/images/product/*.png` (38) | 수정: 낱개 상품 대표 이미지를 실제 제품 사진으로 복원 |
 | 12-01 | minjun2388 | `WebContents/upload/sample-track-*.png` (11) | 디자인: 필살기 팩 11종 약국식 실사 패키지 이미지 — 필살기 브랜딩·팩별 SD 캐릭터 |
 | 12-01 | 김지용 | `DECISIONS.md` | 추가: 다른 작업자(윤하원 · minjun2388)의 커밋 2건을 결정 이력 표에 기록 |
+| 12-01 | 김지용 | `WebContents/images/product/track-*.png` (11)<br>`WebContents/upload/sample-track-*.png` (삭제 11) | 수정: 트랙 대표 이미지를 upload/ 의 새 패키지 이미지로 교체하고 기존 이미지 폐기 |
