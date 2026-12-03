@@ -2,6 +2,11 @@ package shop.service;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -17,8 +22,8 @@ import shop.dao.OrderDAO;
 import shop.model.Member;
 import shop.model.Review;
 
-/* 관리자 — 대시보드 · 주문 배송 · 회원 · 공지 · 문의 답변 · 리뷰 */
-@WebServlet({ "/admin/dashboard", "/admin/orders", "/admin/members", "/admin/notices", "/admin/qna", "/admin/reviews" })
+/* 관리자 — 대시보드 · 매출 분석 · 주문 배송 · 회원 · 공지 · 문의 답변 · 리뷰 */
+@WebServlet({ "/admin/dashboard", "/admin/sales", "/admin/orders", "/admin/members", "/admin/notices", "/admin/qna", "/admin/reviews" })
 public class AdminServlet extends BaseServlet {
 
 	private static final long serialVersionUID = 1L;
@@ -64,6 +69,10 @@ public class AdminServlet extends BaseServlet {
 			request.setAttribute("pageData", BoardDAO.adminReviews(keyword, page));
 			render(request, response, "admin/reviews", "리뷰 관리");
 			break;
+		case "/admin/sales":
+			salesPage(request);
+			render(request, response, "admin/sales", "매출 분석");
+			break;
 		default:
 			request.setAttribute("summary", AdminDAO.summary());
 			request.setAttribute("salesDaily", AdminDAO.salesDaily(7));
@@ -71,6 +80,95 @@ public class AdminServlet extends BaseServlet {
 			request.setAttribute("lowStock", AdminDAO.lowStock());
 			request.setAttribute("lowStockThreshold", ConfigDAO.number("LOW_STOCK_THRESHOLD", 30));
 			render(request, response, "admin/dashboard", "관리자 대시보드");
+		}
+	}
+
+	/*
+	  매출 분석 — 고른 기간의 일별 매출 · 합계와, 바로 앞 같은 길이 기간의 합계 (DB 는 읽기만 한다).
+	  range: 7 · 30(기본) · 90 · month(이번 달) · lastmonth(지난 달) · all(첫 매출일부터) · custom(from ~ to, 최대 1년)
+	*/
+	private void salesPage(HttpServletRequest request) throws SQLException {
+		LocalDate today = LocalDate.now();
+		String range = param(request, "range", "30");
+		LocalDate from;
+		LocalDate to = today;
+		switch (range) {
+		case "7":
+			from = today.minusDays(6);
+			break;
+		case "90":
+			from = today.minusDays(89);
+			break;
+		case "month":
+			from = today.withDayOfMonth(1);
+			break;
+		case "lastmonth":
+			from = today.minusMonths(1).withDayOfMonth(1);
+			to = from.plusMonths(1).minusDays(1);
+			break;
+		case "all":
+			LocalDate first = AdminDAO.firstSalesDate();
+			from = first == null || first.isAfter(today) ? today : first;
+			break;
+		case "custom":
+			from = toDate(param(request, "from"), today.minusDays(29));
+			to = toDate(param(request, "to"), today);
+			if (from.isAfter(to)) {
+				LocalDate swap = from;
+				from = to;
+				to = swap;
+			}
+			if (ChronoUnit.DAYS.between(from, to) > 365) {
+				from = to.minusDays(365);
+			}
+			break;
+		default:
+			range = "30";
+			from = today.minusDays(29);
+		}
+		long days = ChronoUnit.DAYS.between(from, to) + 1;
+		List<Map<String, Object>> daily = AdminDAO.salesBetween(from, to);
+		Map<String, Object> total = salesTotal(daily);
+		Map<String, Object> prev = salesTotal(AdminDAO.salesBetween(from.minusDays(days), from.minusDays(1)));
+		long now = (Long) total.get("totalAmount");
+		long before = (Long) prev.get("totalAmount");
+		request.setAttribute("range", range);
+		request.setAttribute("from", from.toString());
+		request.setAttribute("to", to.toString());
+		request.setAttribute("days", days);
+		request.setAttribute("daily", daily);
+		request.setAttribute("total", total);
+		request.setAttribute("prev", prev);
+		request.setAttribute("changeRate", before > 0 ? Math.round((now - before) * 1000.0 / before) / 10.0 : null);
+	}
+
+	/* 일별 매출 행을 더한 합계 — 주문 수 · 상품금액 · 배송비 · 합계 · 주문 있는 날 수 · 평균 주문 금액 */
+	private static Map<String, Object> salesTotal(List<Map<String, Object>> rows) {
+		long orders = 0, goods = 0, delivery = 0, total = 0, activeDays = 0;
+		for (Map<String, Object> row : rows) {
+			long count = ((Number) row.get("orderCount")).longValue();
+			orders += count;
+			goods += ((Number) row.get("goodsAmount")).longValue();
+			delivery += ((Number) row.get("deliveryAmount")).longValue();
+			total += ((Number) row.get("totalAmount")).longValue();
+			activeDays += count > 0 ? 1 : 0;
+		}
+		Map<String, Object> sum = new LinkedHashMap<String, Object>();
+		sum.put("orderCount", orders);
+		sum.put("goodsAmount", goods);
+		sum.put("deliveryAmount", delivery);
+		sum.put("totalAmount", total);
+		sum.put("activeDays", activeDays);
+		sum.put("avgOrder", orders > 0 ? total / orders : 0L);
+		return sum;
+	}
+
+	/* "yyyy-MM-dd" → 날짜 (비었거나 형식이 틀리면 기본값) */
+	private static LocalDate toDate(String value, LocalDate defaultValue) {
+		try {
+			return LocalDate.parse(value);
+		} catch (RuntimeException e) {
+			return defaultValue;
 		}
 	}
 

@@ -44,7 +44,7 @@
 
 <div class="admin_grid">
 	<section class="admin_card">
-		<h3>최근 7일 매출</h3>
+		<h3>최근 7일 매출 <a class="admin_more" href="${ctx}/admin/sales">기간별 매출 · 추이 보기 →</a></h3>
 		<table class="listtable">
 			<thead class="listtable_head">
 				<tr><th>일자</th><th class="col_num">주문수</th><th class="col_price">상품금액</th><th class="col_price">배송비</th><th class="col_total">합계</th></tr>

@@ -50,17 +50,41 @@ public class AdminDAO {
 		for (int i = 0; i < days; i++) {
 			Date day = Date.valueOf(today.minusDays(i));
 			Map<String, Object> row = byDate.get(day.toString());
-			if (row == null) {
-				row = new LinkedHashMap<String, Object>();
-				row.put("salesDate", day);
-				row.put("orderCount", 0);
-				row.put("goodsAmount", 0);
-				row.put("deliveryAmount", 0);
-				row.put("totalAmount", 0);
-			}
-			list.add(row);
+			list.add(row == null ? zeroSales(day) : row);
 		}
 		return list;
+	}
+
+	/* from ~ to 일별 매출 — 날짜 오름차순, 주문이 없는 날은 0 (v_sales_daily 를 읽기만 한다) */
+	public static List<Map<String, Object>> salesBetween(LocalDate from, LocalDate to) throws SQLException {
+		Map<String, Map<String, Object>> byDate = new LinkedHashMap<String, Map<String, Object>>();
+		for (Map<String, Object> row : DB.maps("SELECT * FROM v_sales_daily WHERE sales_date BETWEEN ? AND ?",
+				Date.valueOf(from), Date.valueOf(to))) {
+			byDate.put(String.valueOf(row.get("salesDate")), row);
+		}
+		List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
+		for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) {
+			Map<String, Object> row = byDate.get(d.toString());
+			list.add(row == null ? zeroSales(Date.valueOf(d)) : row);
+		}
+		return list;
+	}
+
+	/* 첫 매출일 — 매출이 하나도 없으면 null */
+	public static LocalDate firstSalesDate() throws SQLException {
+		String first = DB.text("SELECT MIN(sales_date) FROM v_sales_daily");
+		return first == null ? null : LocalDate.parse(first);
+	}
+
+	/* 주문이 없는 날의 빈 매출 행 */
+	private static Map<String, Object> zeroSales(Date day) {
+		Map<String, Object> row = new LinkedHashMap<String, Object>();
+		row.put("salesDate", day);
+		row.put("orderCount", 0);
+		row.put("goodsAmount", 0);
+		row.put("deliveryAmount", 0);
+		row.put("totalAmount", 0);
+		return row;
 	}
 
 	/* 배송 단계별 주문 수 — 0건인 단계도 보여준다 */

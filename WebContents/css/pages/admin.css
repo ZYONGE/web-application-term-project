@@ -431,6 +431,136 @@
 	max-width: 640px;
 }
 
+/* ---------- 매출 분석 (admin/sales.jsp) ---------- */
+
+/*기간 프리셋 — 버튼 묶음, 고른 기간은 btn.on*/
+.admin_range {
+	display: flex;
+	gap: var(--space-xs);
+	margin-right: var(--space-md);
+}
+
+/*지표 카드 4칸 배치*/
+.admin_kpi.admin_kpi_4 {
+	grid-template-columns: repeat(4, minmax(0px, 1fr));
+}
+
+/*직전 기간 대비 — 화살표 + 색 (색만으로 구분하지 않는다)*/
+.admin_delta {
+	font-weight: bold;
+}
+
+.admin_delta_up {
+	color: var(--tone-ok-text);
+}
+
+.admin_delta_down {
+	color: var(--tone-bad-text);
+}
+
+/*카드 제목 옆 '더 보기' 링크*/
+.admin_more {
+	margin-left: var(--space-sm);
+	font-size: var(--font-size-small);
+	font-weight: normal;
+}
+
+/*긴 일별 표 — 카드 안에서만 스크롤*/
+.admin_scroll {
+	max-height: 420px;
+	overflow-y: auto;
+}
+
+.admin_scroll thead th {
+	position: sticky;
+	top: 0px;
+}
+
+/*주문 없는 날 — 옅게*/
+.admin_main .listtable tr.admin_zero td {
+	color: var(--color-text-weak);
+}
+
+/*추이 그래프 — 선 2px · 면 10% · 눈금선 1px 실선 (js/sales.js 가 그린다)*/
+.admin_chart {
+	position: relative;
+	height: 280px;
+	outline-offset: 4px;
+}
+
+.admin_chart svg {
+	display: block;
+}
+
+.admin_chart_grid {
+	stroke: var(--color-border);
+	stroke-width: 1;
+}
+
+.admin_chart_axis {
+	font-size: 12px;
+	fill: var(--color-text-weak);
+	font-variant-numeric: tabular-nums;
+}
+
+.admin_chart_area {
+	fill: var(--color-primary);
+	fill-opacity: 0.1;
+}
+
+.admin_chart_line {
+	fill: none;
+	stroke: var(--color-primary);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+/*점 — 흰 테두리로 선 위에서도 또렷하게*/
+.admin_chart_dot {
+	fill: var(--color-primary);
+	stroke: var(--color-surface);
+	stroke-width: 2;
+}
+
+.admin_chart_peak {
+	font-size: 12px;
+	font-weight: bold;
+	fill: var(--color-text);
+}
+
+.admin_chart_cross {
+	stroke: var(--color-text-weak);
+	stroke-width: 1;
+}
+
+/*말풍선 — 값이 먼저(굵게), 날짜 · 주문 수는 아래*/
+.admin_chart_tip {
+	position: absolute;
+	padding-top: var(--space-xs);
+	padding-right: var(--space-sm);
+	padding-bottom: var(--space-xs);
+	padding-left: var(--space-sm);
+	white-space: nowrap;
+	pointer-events: none;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-sm);
+	box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.admin_chart_tip strong {
+	display: block;
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+}
+
+.admin_chart_tip span {
+	display: block;
+	font-size: 12px;
+	color: var(--color-text-weak);
+}
+
 /* ---------- 상품 등록 팝업 · AI 요약 ---------- */
 
 /*트랙 구성 체크 목록 — 상품 등록 팝업 안 (admin/products.jsp)*/
