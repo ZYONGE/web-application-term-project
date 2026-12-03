@@ -67,3 +67,4 @@
 | 12-01 | 김지용 | `.gitignore` | 추가: .gitignore 에 devcheck 진단 기록 폴더(.devcheck/) 제외 |
 | 12-01 | 김지용 | `WebContents/js/banner.js`<br>`WebContents/css/pages/main.css` | 개선: 메인 배너 devcheck 반영 — 끌기 후 Enter 클릭 무시·pointercancel 수정, 카운터를 멈춤 자리 기준(01 | 05)으로, 카드별 낭독기 위치 라벨·aria-live 추가, 안 쓰는 CSS·낡은 주석 정리 |
 | 12-01 | 김지용 | `CLAUDE.md`<br>`docs/CLAUDE.md`<br>`docs/CRUD.md`<br>`docs/ERD.md`<br>`docs/STATUS.md`<br>`docs/tracks/` (삭제 4) | 삭제: 사용하지 않는 에이전트 안내·트랙 문서 9개 (CLAUDE.md · docs/CLAUDE.md · docs/CRUD.md · docs/ERD.md · docs/STATUS.md · docs/tracks/*.md) |
+| 12-03 | 김지용 | `src/main/java/shop/service/BaseServlet.java`<br>`WebContents/common/header.jsp`<br>`WebContents/admin/notices.jsp` | 개선: 관리자 로그인 시 관리자 콘솔만 보이게 — 고객 화면(메인·상품·조합 맞추기·공지 등) 접근은 콘솔 첫 화면으로 보내고, 머리글의 고객 메뉴·검색 숨김, 로고는 콘솔로, 공지 관리 제목 링크는 수정 팝업으로 (김지용) |

@@ -27,6 +27,7 @@ import shop.model.Member;
     1. 점검 모드면 일반 사용자는 점검 안내로 (관리자 화면과 로그인은 열어 둔다)
     2. /cart /order /mypage /wish  → 일반 회원(USER)만
        /admin                      → 관리자(ADMIN)만
+    3. 관리자는 관리자 콘솔(/admin)과 로그아웃만 — 고객 화면은 콘솔 첫 화면으로 보낸다
   검사를 통과하면 하위 서블릿의 get() / post() 가 실행된다.
   업무 규칙에 어긋나면 Fail 을 던지고, 받은 쪽에서 빨간 알림(flashError)으로 보여준다.
 */
@@ -93,6 +94,10 @@ public abstract class BaseServlet extends HttpServlet {
 				|| path.equals("/member/login") || path.equals("/member/logout");
 		if (!open && !admin && ConfigDAO.isMaintenance()) {
 			redirect(request, response, "/maintenance");
+			return false;
+		}
+		if (admin && !path.startsWith("/admin") && !path.equals("/member/logout")) {
+			redirect(request, response, homeOf(role));
 			return false;
 		}
 		String need = path.startsWith("/admin") ? "ADMIN"

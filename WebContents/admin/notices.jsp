@@ -14,7 +14,7 @@
 		<c:forEach var="n" items="${pageData.list}">
 			<tr>
 				<td>${n.noticeId}</td>
-				<td><a href="${ctx}/notice/view?noticeId=${n.noticeId}"><c:out value="${n.title}" /></a></td>
+				<td><a href="${ctx}/admin/notices?editId=${n.noticeId}"><c:out value="${n.title}" /></a></td>
 				<td>${n.viewCount}</td>
 				<td><fmt:formatDate value="${n.createdAt}" pattern="yyyy-MM-dd" /></td>
 				<td>

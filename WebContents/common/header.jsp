@@ -37,7 +37,7 @@
 <body>
 <div class="wrap">
 <header class="page_header">
-  <h1><a href="${ctx}/"><img src="${ctx}/images/logo_pillsalgi.png" alt="필살기"></a></h1>
+  <h1><a href="${ctx}${me.role == 'ADMIN' ? '/admin/dashboard' : '/'}"><img src="${ctx}/images/logo_pillsalgi.png" alt="필살기"></a></h1>
   <ul class="page_header_util">
     <c:if test="${empty me}">
       <li><a href="${ctx}/member/login">로그인</a></li>
@@ -57,6 +57,8 @@
   <c:if test="${maintenance}">
     <p class="page_header_notice">[점검 모드] 일반 사용자에게는 점검 안내가 보입니다.</p>
   </c:if>
+  <%-- 고객용 메뉴 · 검색 — 관리자는 콘솔만 보므로 숨긴다 --%>
+  <c:if test="${me.role != 'ADMIN'}">
   <nav class="page_nav">
     <ul>
       <li><a href="${ctx}/product/list">전체 영양제</a></li>
@@ -81,6 +83,7 @@
     <input type="text" id="headerKeyword" name="keyword" value="<c:out value='${param.keyword}' />">
     <button type="submit" class="btn">검색</button>
   </form>
+  </c:if>
 </header>
 <%-- 한 번만 보여주는 알림 (서블릿의 flash · flashError) --%>
 <c:if test="${not empty sessionScope.flashMessage}">
