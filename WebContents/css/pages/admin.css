@@ -1,20 +1,73 @@
 @charset "utf-8";
 
 /*
-  관리자 — 상품/주문/회원/문의/리뷰/공지 관리
+  관리자 콘솔 — 상품/주문/회원/문의/리뷰/공지 관리
   소유 접두어: admin_* (DECISIONS.md D-09)
-  사용 중: admin_nav (admin 9개 화면) / admin_filter (admin 7개) / admin_check (상품 등록 팝업 트랙 구성)
+
+  틀:  admin_layout ┬ admin_side (왼쪽 메뉴, common/adminnav.jsp)
+                    └ admin_main (화면 본문, footer.jsp 가 닫는다)
+  표기 규칙 — 정보 종류마다 한 가지 모양만 쓴다.
+    지표(건수 · 금액)  → admin_kpi 카드, 큰 숫자
+    상태값            → admin_badge (data-state 의 값으로 색이 정해진다)
+    숫자 · 금액 열     → col_num · col_price, 오른쪽 정렬 + 고정폭 숫자
+    번호 열            → col_id, 옅은 글자
+    긴 글              → admin_clip, 두 줄까지 (전체는 title 로)
 */
 
-.admin_nav {
-	display: flex;
-	flex-wrap: wrap;
-	margin-bottom: var(--space-lg);
-	border-bottom: 1px solid var(--color-border-strong);
+/* ---------- 틀 ---------- */
+
+/*관리자 화면은 표가 넓어서 고정폭(1200) 대신 화면을 넓게 쓴다*/
+.wrap:has(.admin_layout) {
+	width: auto;
+	min-width: 1100px;
+	max-width: 1480px;
+	padding-right: var(--space-lg);
+	padding-left: var(--space-lg);
 }
 
-.admin_nav li {
-	margin-right: 0px;
+.admin_layout {
+	display: grid;
+	grid-template-columns: 200px minmax(0px, 1fr);
+	column-gap: var(--space-lg);
+	align-items: start;
+}
+
+.admin_main {
+	min-width: 0px;
+}
+
+.admin_main h2 {
+	border-bottom: 0px;
+	padding-bottom: 0px;
+}
+
+/* ---------- 왼쪽 메뉴 ---------- */
+
+.admin_side {
+	position: sticky;
+	top: 130px;
+	padding-top: var(--space-md);
+	padding-bottom: var(--space-md);
+	background-color: var(--color-primary-light);
+	border-radius: var(--radius-md);
+}
+
+.admin_side_title {
+	padding-right: var(--space-md);
+	padding-bottom: var(--space-sm);
+	padding-left: var(--space-md);
+	font-size: var(--font-size-base);
+	font-weight: bold;
+	color: var(--color-primary);
+}
+
+.admin_side_group {
+	margin-top: var(--space-md);
+	padding-right: var(--space-md);
+	padding-bottom: var(--space-xs);
+	padding-left: var(--space-md);
+	font-size: 12px;
+	color: var(--color-text-weak);
 }
 
 .admin_nav a {
@@ -23,23 +76,309 @@
 	padding-right: var(--space-md);
 	padding-bottom: var(--space-sm);
 	padding-left: var(--space-md);
-	font-size: var(--font-size-small);
-	color: var(--color-text-weak);
+	font-size: 14px;
+	color: var(--color-text);
 	text-decoration: none;
-	border-bottom: 2px solid transparent;
-	margin-bottom: -1px;
+	border-left: 3px solid transparent;
 }
 
 .admin_nav a:hover {
-	color: var(--color-text);
+	background-color: var(--color-border);
 }
 
 /*지금 화면 — js/ui.js 가 주소를 보고 on 을 붙인다*/
 .admin_nav a.on {
 	font-weight: bold;
-	color: var(--color-text);
-	border-bottom-color: var(--color-primary);
+	color: var(--tone-run-text);
+	background-color: var(--tone-run-bg);
+	border-left-color: var(--color-primary);
 }
+
+/* ---------- 지표 카드 (대시보드) ---------- */
+
+.admin_kpi {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0px, 1fr));
+	gap: var(--space-md);
+	margin-bottom: var(--space-lg);
+}
+
+.admin_kpi li {
+	padding: var(--space-md);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.admin_kpi a {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.admin_kpi_label {
+	display: block;
+	font-size: var(--font-size-small);
+	color: var(--color-text-weak);
+}
+
+.admin_kpi_value {
+	display: block;
+	margin-top: var(--space-xs);
+	font-size: 28px;
+	font-weight: bold;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.admin_kpi_value small {
+	margin-left: 2px;
+	font-size: 14px;
+	font-weight: normal;
+	color: var(--color-text-weak);
+}
+
+.admin_kpi_sub {
+	display: block;
+	margin-top: var(--space-xs);
+	font-size: 12px;
+	color: var(--color-text-weak);
+}
+
+/*처리할 일이 남은 지표 — 주황 테두리로 먼저 눈에 띄게*/
+.admin_kpi li.admin_kpi_alert {
+	background-color: var(--tone-wait-bg);
+	border-color: var(--color-warning);
+}
+
+.admin_kpi li.admin_kpi_alert .admin_kpi_value {
+	color: var(--tone-wait-text);
+}
+
+/* ---------- 배송 단계 흐름 (대시보드) ---------- */
+
+.admin_flow {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0px, 1fr));
+	gap: var(--space-lg);
+	margin-bottom: var(--space-lg);
+}
+
+.admin_flow li {
+	position: relative;
+}
+
+/*단계 사이 화살표*/
+.admin_flow li + li::before {
+	content: "→";
+	position: absolute;
+	top: 50%;
+	left: -18px;
+	color: var(--color-border-strong);
+	transform: translateY(-50%);
+}
+
+.admin_flow a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: var(--space-sm);
+	padding-right: var(--space-md);
+	padding-bottom: var(--space-sm);
+	padding-left: var(--space-md);
+	color: var(--color-text);
+	text-decoration: none;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.admin_flow a:hover {
+	border-color: var(--color-primary);
+}
+
+.admin_flow strong {
+	font-size: 22px;
+	font-variant-numeric: tabular-nums;
+}
+
+/*0건 단계는 옅게*/
+.admin_flow li.admin_flow_zero strong {
+	color: var(--color-border-strong);
+}
+
+/* ---------- 카드 · 2단 배치 ---------- */
+
+.admin_grid {
+	display: grid;
+	grid-template-columns: minmax(0px, 3fr) minmax(0px, 2fr);
+	gap: var(--space-lg);
+	align-items: start;
+}
+
+.admin_card {
+	margin-bottom: var(--space-lg);
+	padding: var(--space-md);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.admin_main .admin_card h3 {
+	margin-top: 0px;
+}
+
+.admin_card .listtable {
+	margin-bottom: 0px;
+}
+
+/* ---------- 상태 배지 — data-state 값으로 색을 고른다 ---------- */
+
+.admin_badge {
+	display: inline-block;
+	padding-top: 1px;
+	padding-right: var(--space-sm);
+	padding-bottom: 1px;
+	padding-left: var(--space-sm);
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 18px;
+	white-space: nowrap;
+	color: var(--tone-off-text);
+	background-color: var(--tone-off-bg);
+	border-radius: 999px;
+}
+
+/*정상 · 완료*/
+.admin_badge[data-state="판매중"],
+.admin_badge[data-state="배송완료"],
+.admin_badge[data-state="답변완료"],
+.admin_badge[data-state="완료"],
+.admin_badge[data-state="활동"] {
+	color: var(--tone-ok-text);
+	background-color: var(--tone-ok-bg);
+}
+
+/*처리 대기 — 관리자가 손댈 일*/
+.admin_badge[data-state="결제완료"],
+.admin_badge[data-state="상품준비"],
+.admin_badge[data-state="미답변"],
+.admin_badge[data-state="재고부족"] {
+	color: var(--tone-wait-text);
+	background-color: var(--tone-wait-bg);
+}
+
+/*진행 중 · 구분 표시*/
+.admin_badge[data-state="배송중"],
+.admin_badge[data-state="관리자"],
+.admin_badge[data-state="트랙"],
+.admin_badge[data-state="비밀"] {
+	color: var(--tone-run-text);
+	background-color: var(--tone-run-bg);
+}
+
+/*취소 · 환불 · 품절*/
+.admin_badge[data-state="취소"],
+.admin_badge[data-state="환불"],
+.admin_badge[data-state="품절"] {
+	color: var(--tone-bad-text);
+	background-color: var(--tone-bad-bg);
+}
+
+/* ---------- 목록 표 ---------- */
+
+.admin_main .listtable {
+	font-size: 14px;
+}
+
+.admin_main .listtable td {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+/*번호 — 옅게, 오른쪽*/
+.admin_main .listtable .col_id {
+	width: 56px;
+	color: var(--color-text-weak);
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/*건수 · 재고 같은 숫자 — 오른쪽, 자릿수 맞춤*/
+.admin_main .listtable .col_num,
+.admin_main .listtable .col_price,
+.admin_main .listtable .col_total {
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.admin_main .listtable td.col_total {
+	font-weight: bold;
+}
+
+.admin_main .listtable .col_state {
+	width: auto;
+}
+
+/*처리 버튼 — 한 줄로 나란히*/
+.admin_main .listtable td.col_action,
+.admin_main .listtable th.col_action {
+	width: 1%;
+	text-align: right;
+}
+
+.admin_main .listtable td form {
+	display: inline-block;
+	margin-left: var(--space-xs);
+}
+
+/*합계 줄*/
+.admin_main .listtable tfoot td {
+	font-weight: bold;
+	background-color: var(--color-primary-light);
+	border-top: 1px solid var(--color-border-strong);
+}
+
+/*긴 글 — 두 줄까지만, 전체는 title 툴팁*/
+.admin_clip {
+	display: -webkit-box;
+	max-width: 420px;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/*보조 글 — 셀 안 둘째 줄*/
+.admin_sub {
+	display: block;
+	font-size: 12px;
+	color: var(--color-text-weak);
+}
+
+/*재고 부족 숫자*/
+.admin_low {
+	font-weight: bold;
+	color: var(--tone-bad-text);
+}
+
+/*별점 — 2점 이하는 빨강*/
+.admin_stars {
+	color: var(--color-warning);
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+
+.admin_stars.admin_stars_low {
+	color: var(--tone-bad-text);
+}
+
+/*대분류 줄 (카테고리)*/
+.admin_main .listtable tr.admin_group td {
+	font-weight: bold;
+	background-color: var(--color-primary-light);
+}
+
+/* ---------- 목록 위 — 검색 · 필터 · 건수 ---------- */
 
 /*목록 상단 검색 · 필터 — 한 줄. 등록 버튼은 오른쪽 끝*/
 .admin_filter {
@@ -47,7 +386,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--space-sm);
-	margin-bottom: var(--space-lg);
+	margin-bottom: var(--space-md);
 	padding-top: var(--space-md);
 	padding-right: var(--space-md);
 	padding-bottom: var(--space-md);
@@ -75,10 +414,24 @@
 	width: auto;
 }
 
+/*검색 결과 건수 — 표 바로 위 왼쪽*/
+.admin_count {
+	margin-bottom: var(--space-sm);
+	font-size: var(--font-size-small);
+	color: var(--color-text-weak);
+}
+
+.admin_count strong {
+	color: var(--color-text);
+}
+
 /*관리 화면의 '항목 : 값' 요약표는 두 칸씩 좁게*/
-.admin_nav ~ .formtable {
+.admin_main > .formtable,
+.admin_card .formtable {
 	max-width: 640px;
 }
+
+/* ---------- 상품 등록 팝업 · AI 요약 ---------- */
 
 /*트랙 구성 체크 목록 — 상품 등록 팝업 안 (admin/products.jsp)*/
 .admin_check {

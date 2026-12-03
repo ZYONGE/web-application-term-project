@@ -6,20 +6,21 @@
 	<button type="button" class="btn btn_primary" data-popup-open="categoryPopup" data-fill-category-id="0" data-fill-category-mode="카테고리 등록"
 	        data-fill-name="" data-fill-parent-id="0" data-fill-sort-order="0">카테고리 등록</button>
 </div>
+<p class="admin_count">총 <strong>${categories.size()}</strong>개</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th class="col_no">번호</th><th class="col_name">이름</th><th class="col_name">상위</th>
-		    <th class="col_state">순서</th><th class="col_action"></th></tr>
+		<tr><th class="col_id">번호</th><th class="col_name">이름</th><th class="col_name">상위</th>
+		    <th class="col_num">순서</th><th class="col_action"></th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="cat" items="${categories}">
-			<tr>
-				<td class="col_no">${cat.categoryId}</td>
-				<td class="col_name"><c:if test="${not empty cat.parentId}">— </c:if><c:out value="${cat.name}" /></td>
+			<tr class="${empty cat.parentId ? 'admin_group' : ''}">
+				<td class="col_id">${cat.categoryId}</td>
+				<td class="col_name"><c:if test="${not empty cat.parentId}">　└ </c:if><c:out value="${cat.name}" /></td>
 				<td class="col_name">
 					<c:out value="${empty cat.parentId ? '(대분류)' : cat.parentName}" />
 				</td>
-				<td class="col_state">${cat.sortOrder}</td>
+				<td class="col_num">${cat.sortOrder}</td>
 				<td class="col_action">
 					<button type="button" class="btn btn_small" data-popup-open="categoryPopup" data-fill-category-id="${cat.categoryId}"
 					        data-fill-category-mode="카테고리 수정 — <c:out value='${cat.name}' />" data-fill-name="<c:out value='${cat.name}' />"

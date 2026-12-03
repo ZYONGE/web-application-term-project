@@ -23,6 +23,7 @@ import com.oreilly.servlet.multipart.DefaultFileRenamePolicy;
 
 import shop.dao.AdminDAO;
 import shop.dao.CategoryDAO;
+import shop.dao.ConfigDAO;
 import shop.dao.ConflictDAO;
 import shop.dao.DB;
 import shop.dao.ProductDAO;
@@ -64,6 +65,8 @@ public class AdminProductServlet extends BaseServlet {
 			request.setAttribute("rootTypes", ProductDAO.rootTypes());
 			request.setAttribute("singles", ProductDAO.byType("SINGLE", false));
 			request.setAttribute("pageUrl", "/admin/products?");
+			/* 재고 열 강조 기준 — 대시보드 재고 부족과 같은 값 */
+			request.setAttribute("lowStockThreshold", ConfigDAO.number("LOW_STOCK_THRESHOLD", 30));
 			request.setAttribute("categoryTree", CategoryDAO.tree());
 			Product edit = editId > 0 ? ProductDAO.byId(editId, false) : null;
 			if (edit != null) {

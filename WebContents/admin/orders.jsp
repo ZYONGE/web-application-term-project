@@ -17,23 +17,23 @@
 	</select>
 	<button type="submit" class="btn">검색</button>
 </form>
+<p class="admin_count">총 <strong><fmt:formatNumber value="${pageData.total}" pattern="#,##0" /></strong>건</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th>주문번호</th><th>주문일</th><th>회원</th><th>상품</th><th>결제금액</th>
-		    <th>결제</th><th>주문</th><th>배송</th><th>처리</th></tr>
+		<tr><th>주문번호</th><th>주문일시</th><th>회원</th><th>상품</th><th class="col_price">결제금액</th>
+		    <th>결제</th><th>상태</th><th class="col_action">처리</th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="o" items="${pageData.list}">
 			<tr class="${o.orderStatus == '취소' ? 'disabled' : ''}">
 				<td><a href="${ctx}/admin/orders?orderId=${o.orderId}"><c:out value="${o.orderNo}" /></a></td>
-				<td><fmt:formatDate value="${o.orderedAt}" pattern="yyyy-MM-dd HH:mm" /></td>
-				<td><c:out value="${o.memberName}" /> (<c:out value="${o.loginId}" />)</td>
-				<td><c:out value="${o.itemSummary}" /></td>
-				<td><fmt:formatNumber value="${o.payAmount}" pattern="#,##0" />원</td>
-				<td><c:out value="${empty o.payStatus ? '-' : o.payStatus}" /></td>
-				<td><c:out value="${o.orderStatus}" /></td>
-				<td><c:out value="${o.displayStatus}" /></td>
-				<td>
+				<td class="col_date"><fmt:formatDate value="${o.orderedAt}" pattern="yyyy-MM-dd HH:mm" /></td>
+				<td><c:out value="${o.memberName}" /><span class="admin_sub"><c:out value="${o.loginId}" /></span></td>
+				<td><span class="admin_clip" title="<c:out value='${o.itemSummary}' />"><c:out value="${o.itemSummary}" /></span></td>
+				<td class="col_total"><fmt:formatNumber value="${o.payAmount}" pattern="#,##0" />원</td>
+				<td><c:if test="${not empty o.payStatus}"><span class="admin_badge" data-state="${o.payStatus}"><c:out value="${o.payStatus}" /></span></c:if><c:if test="${empty o.payStatus}">-</c:if></td>
+				<td><span class="admin_badge" data-state="${o.displayStatus}"><c:out value="${o.displayStatus}" /></span></td>
+				<td class="col_action">
 					<c:if test="${not empty o.deliveryId and o.orderStatus == '정상'}">
 						<c:if test="${o.deliveryStatus == '결제완료' or o.deliveryStatus == '배송중'}">
 							<form action="${ctx}/admin/orders" method="post">
@@ -46,7 +46,7 @@
 						<c:if test="${o.deliveryStatus == '상품준비'}">
 							<button type="button" class="btn btn_small" data-popup-open="shipPopup" data-fill-ship-delivery-id="${o.deliveryId}" data-fill-ship-order-no="주문번호 <c:out value='${o.orderNo}' />">배송중으로</button>
 						</c:if>
-						<c:if test="${o.deliveryStatus == '배송완료'}">완료</c:if>
+						<c:if test="${o.deliveryStatus == '배송완료'}"><span class="admin_sub">처리 끝</span></c:if>
 						<c:if test="${o.cancelable}">
 							<form action="${ctx}/admin/orders" method="post">
 								<input type="hidden" name="returnQuery" value="<c:out value='${pageContext.request.queryString}' />">
@@ -60,11 +60,12 @@
 				</td>
 			</tr>
 		</c:forEach>
-		<c:if test="${empty pageData.list}"><tr><td colspan="9" class="empty">주문이 없습니다.</td></tr></c:if>
+		<c:if test="${empty pageData.list}"><tr><td colspan="8" class="empty">주문이 없습니다.</td></tr></c:if>
 	</tbody>
 </table>
 <%@ include file="../common/paging.jsp" %>
 <c:if test="${not empty detail}">
+<section class="admin_card">
 <h3>주문 상세 — <c:out value="${detail.orderNo}" /></h3>
 <table class="formtable">
 	<tr><th>받는 사람</th><td><c:out value="${detail.receiver}" /> (<c:out value="${detail.receiverPhone}" />)</td></tr>
@@ -73,7 +74,7 @@
 	<tr><th>운송장</th><td><c:out value="${detail.courier}" /> <c:out value="${detail.trackingNo}" /></td></tr>
 </table>
 <table class="listtable">
-	<thead class="listtable_head"><tr><th>상품</th><th>1포 가격</th><th>섭취 일수</th><th>합계</th></tr></thead>
+	<thead class="listtable_head"><tr><th>상품</th><th class="col_price">1포 가격</th><th class="col_num">섭취 일수</th><th class="col_total">합계</th></tr></thead>
 	<tbody>
 		<c:forEach var="item" items="${detail.items}">
 			<tr>
@@ -81,9 +82,9 @@
 					<c:out value="${item.productName}" />
 					<c:if test="${not empty item.trackSnapshot}"><span class="field_help">구성: <c:out value="${item.trackSnapshot}" /></span></c:if>
 				</td>
-				<td><fmt:formatNumber value="${item.price}" pattern="#,##0" /></td>
-				<td>${item.quantity}일분</td>
-				<td><fmt:formatNumber value="${item.lineTotal}" pattern="#,##0" /></td>
+				<td class="col_price"><fmt:formatNumber value="${item.price}" pattern="#,##0" /></td>
+				<td class="col_num">${item.quantity}일분</td>
+				<td class="col_total"><fmt:formatNumber value="${item.lineTotal}" pattern="#,##0" /></td>
 			</tr>
 		</c:forEach>
 	</tbody>
@@ -98,6 +99,7 @@
 		</li>
 	</c:forEach>
 </ol>
+</section>
 </c:if>
 <dialog id="shipPopup" class="popup">
 	<form class="popup_form" action="${ctx}/admin/orders" method="post" data-validate>

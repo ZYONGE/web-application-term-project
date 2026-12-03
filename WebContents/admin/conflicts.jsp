@@ -21,19 +21,20 @@
 	       placeholder="함께 드시면 안 되는 이유와 권장 섭취 간격">
 	<button type="submit" class="btn btn_primary">등록</button>
 </form>
+<p class="admin_count">총 <strong>${conflicts.size()}</strong>건</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th>번호</th><th>영양제 A</th><th>영양제 B</th><th>경고 문구</th><th>등록일</th><th></th></tr>
+		<tr><th class="col_id">번호</th><th>영양제 A</th><th>영양제 B</th><th>경고 문구</th><th>등록일</th><th class="col_action"></th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="cf" items="${conflicts}">
 			<tr>
-				<td>${cf.conflictId}</td>
+				<td class="col_id">${cf.conflictId}</td>
 				<td><c:out value="${cf.productAName}" /></td>
 				<td><c:out value="${cf.productBName}" /></td>
-				<td><c:out value="${cf.message}" /></td>
-				<td><fmt:formatDate value="${cf.createdAt}" pattern="yyyy-MM-dd" /></td>
-				<td>
+				<td><span class="admin_clip" title="<c:out value='${cf.message}' />"><c:out value="${cf.message}" /></span></td>
+				<td class="col_date"><fmt:formatDate value="${cf.createdAt}" pattern="yyyy-MM-dd" /></td>
+				<td class="col_action">
 					<a class="btn btn_small" href="${ctx}/admin/conflicts?editId=${cf.conflictId}">문구 수정</a>
 					<form action="${ctx}/admin/conflicts" method="post">
 						<input type="hidden" name="mode" value="delete">

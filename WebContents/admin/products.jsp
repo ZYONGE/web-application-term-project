@@ -30,26 +30,27 @@
 	<button type="submit" class="btn">검색</button>
 	<a class="btn btn_primary" href="${ctx}/admin/products?create=1">상품 등록</a>
 </form>
+<p class="admin_count">총 <strong><fmt:formatNumber value="${pageData.total}" pattern="#,##0" /></strong>건</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th>번호</th><th>구분</th><th>상품명</th><th>카테고리</th><th>1포 가격</th><th>재고(포)</th>
-		    <th>상태</th><th>등록일</th><th></th></tr>
+		<tr><th class="col_id">번호</th><th>구분</th><th>상품명</th><th>카테고리</th><th class="col_price">1포 가격</th><th class="col_num">재고(포)</th>
+		    <th>상태</th><th>등록일</th><th class="col_action"></th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="p" items="${pageData.list}">
 			<tr class="${p.status == '숨김' ? 'disabled' : ''}">
-				<td>${p.productId}</td>
-				<td>${p.typeLabel}</td>
-				<td><c:out value="${p.name}" /></td>
+				<td class="col_id">${p.productId}</td>
+				<td><span class="admin_badge" data-state="${p.typeLabel}">${p.typeLabel}</span></td>
+				<td><a href="${ctx}/admin/products?editId=${p.productId}"><c:out value="${p.name}" /></a></td>
 				<td><c:out value="${p.categoryName}" /></td>
-				<td><fmt:formatNumber value="${p.price}" pattern="#,##0" />원</td>
-				<td>${p.stock}</td>
+				<td class="col_price"><fmt:formatNumber value="${p.price}" pattern="#,##0" />원</td>
+				<td class="col_num"><span class="${p.stock <= lowStockThreshold ? 'admin_low' : ''}"><fmt:formatNumber value="${p.stock}" pattern="#,##0" /></span></td>
 				<td>
-					<c:out value="${p.status}" />
-					<c:if test="${p.status == '판매중' and p.stock == 0}"><span class="field_help">재고 0 · 고객 화면 숨김</span></c:if>
+					<span class="admin_badge" data-state="${p.status}"><c:out value="${p.status}" /></span>
+					<c:if test="${p.status == '판매중' and p.stock == 0}"><span class="admin_badge" data-state="품절">품절 · 숨겨짐</span></c:if>
 				</td>
 				<td><fmt:formatDate value="${p.createdAt}" pattern="yyyy-MM-dd" /></td>
-				<td>
+				<td class="col_action">
 					<a class="btn btn_small" href="${ctx}/admin/products?editId=${p.productId}">수정</a>
 					<form action="${ctx}/admin/products" method="post">
 						<input type="hidden" name="mode" value="delete">

@@ -6,21 +6,22 @@
 	       placeholder="상품명 · 아이디 · 내용">
 	<button type="submit" class="btn">검색</button>
 </form>
+<p class="admin_count">총 <strong><fmt:formatNumber value="${pageData.total}" pattern="#,##0" /></strong>건</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th>번호</th><th>상품</th><th>작성자</th><th>별점</th>
-		    <th>내용</th><th>작성일</th><th></th></tr>
+		<tr><th class="col_id">번호</th><th>상품</th><th>작성자</th><th>별점</th>
+		    <th>내용</th><th>작성일</th><th class="col_action"></th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="r" items="${pageData.list}">
 			<tr>
-				<td>${r.reviewId}</td>
+				<td class="col_id">${r.reviewId}</td>
 				<td><c:out value="${r.productName}" /></td>
 				<td><c:out value="${r.memberName}" /></td>
-				<td>${r.rating} / 5</td>
-				<td><c:out value="${r.content}" /></td>
-				<td><fmt:formatDate value="${r.createdAt}" pattern="yyyy-MM-dd" /></td>
-				<td>
+				<td><span class="admin_stars ${r.rating <= 2 ? 'admin_stars_low' : ''}" title="${r.rating} / 5"><c:forEach var="i" begin="1" end="5">${i <= r.rating ? '★' : '☆'}</c:forEach></span></td>
+				<td><span class="admin_clip" title="<c:out value='${r.content}' />"><c:out value="${r.content}" /></span></td>
+				<td class="col_date"><fmt:formatDate value="${r.createdAt}" pattern="yyyy-MM-dd" /></td>
+				<td class="col_action">
 					<form action="${ctx}/admin/reviews" method="post">
 						<input type="hidden" name="reviewId" value="${r.reviewId}">
 						<button type="submit" class="btn btn_danger btn_small"

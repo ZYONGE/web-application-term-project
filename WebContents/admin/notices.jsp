@@ -6,18 +6,19 @@
 	<button type="submit" class="btn">검색</button>
 	<a class="btn btn_primary" href="${ctx}/admin/notices?create=1">공지 등록</a>
 </form>
+<p class="admin_count">총 <strong><fmt:formatNumber value="${pageData.total}" pattern="#,##0" /></strong>건</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th>번호</th><th>제목</th><th>조회</th><th>등록일</th><th></th></tr>
+		<tr><th class="col_id">번호</th><th>제목</th><th class="col_num">조회</th><th>등록일</th><th class="col_action"></th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="n" items="${pageData.list}">
 			<tr>
-				<td>${n.noticeId}</td>
+				<td class="col_id">${n.noticeId}</td>
 				<td><a href="${ctx}/admin/notices?editId=${n.noticeId}"><c:out value="${n.title}" /></a></td>
-				<td>${n.viewCount}</td>
-				<td><fmt:formatDate value="${n.createdAt}" pattern="yyyy-MM-dd" /></td>
-				<td>
+				<td class="col_num"><fmt:formatNumber value="${n.viewCount}" pattern="#,##0" /></td>
+				<td class="col_date"><fmt:formatDate value="${n.createdAt}" pattern="yyyy-MM-dd" /></td>
+				<td class="col_action">
 					<a class="btn btn_small" href="${ctx}/admin/notices?editId=${n.noticeId}">수정</a>
 					<form action="${ctx}/admin/notices" method="post">
 						<input type="hidden" name="mode" value="delete">

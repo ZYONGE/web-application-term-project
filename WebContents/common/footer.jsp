@@ -1,3 +1,5 @@
+<%-- 관리자 콘솔 틀(adminnav.jsp 가 연 admin_main · admin_layout) 닫기 --%>
+<c:if test="${adminLayout}"></div></div></c:if>
 </main>
 <footer class="page_footer">
   <p>필살기 — 커스텀 영양제 · 웹프로그래밍응용 기말프로젝트</p>

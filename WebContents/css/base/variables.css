@@ -31,6 +31,18 @@
 	--color-success: #2BA84A;       /* 시너지 배지 */
 	--color-warning: #F59E0B;       /* ※ 신규 — 성분 중복 경고 (조합 빌더 궁합검사) */
 
+	/*※ 상태 배지 톤 — 관리자 콘솔 (글자색 / 옅은 바탕). 글자색은 바탕 위 4.5:1 이상*/
+	--tone-ok-text: #1E7A36;        /* 정상 · 완료 */
+	--tone-ok-bg: #E6F4EA;
+	--tone-wait-text: #8A5300;      /* 처리 대기 — 관리자가 손댈 일 */
+	--tone-wait-bg: #FEF3E2;
+	--tone-run-text: #0D5C5C;       /* 진행 중 */
+	--tone-run-bg: #E3EFEF;
+	--tone-bad-text: #B42323;       /* 취소 · 환불 · 품절 */
+	--tone-bad-bg: #FCE8E8;
+	--tone-off-text: #6B6B6B;       /* 숨김 · 탈퇴 */
+	--tone-off-bg: #EFEFEF;
+
 	/*타이포 — 실습 관례 기준값 (DECISIONS.md 부록 A)*/
 	--font-base: "Pretendard", "Apple SD Gothic Neo", "맑은 고딕", "나눔고딕", "돋움", Dotum, sans-serif;
 	--font-size-base: 15px;

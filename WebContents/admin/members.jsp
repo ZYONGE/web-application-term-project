@@ -11,25 +11,26 @@
 	</select>
 	<button type="submit" class="btn">검색</button>
 </form>
+<p class="admin_count">총 <strong><fmt:formatNumber value="${pageData.total}" pattern="#,##0" /></strong>건</p>
 <table class="listtable">
 	<thead class="listtable_head">
-		<tr><th>번호</th><th>아이디</th><th>이름</th><th>이메일</th><th>연락처</th>
-		    <th>권한</th><th>상태</th><th>가입일</th><th>처리</th></tr>
+		<tr><th class="col_id">번호</th><th>아이디</th><th>이름</th><th>이메일</th><th>연락처</th>
+		    <th>권한</th><th>상태</th><th>가입일</th><th class="col_action">처리</th></tr>
 	</thead>
 	<tbody>
 		<c:forEach var="m" items="${pageData.list}">
 			<tr class="${m.status == 'LEFT' ? 'disabled' : ''}">
-				<td>${m.memberId}</td>
+				<td class="col_id">${m.memberId}</td>
 				<td><c:out value="${m.loginId}" /></td>
 				<td><c:out value="${m.name}" /></td>
 				<td><c:out value="${m.email}" /></td>
 				<td><c:out value="${m.phone}" /></td>
-				<td><c:out value="${m.roleLabel}" /></td>
-				<td><c:out value="${m.statusLabel}" /></td>
-				<td><fmt:formatDate value="${m.createdAt}" pattern="yyyy-MM-dd" /></td>
-				<td>
+				<td><c:if test="${m.role == 'ADMIN'}"><span class="admin_badge" data-state="${m.roleLabel}"><c:out value="${m.roleLabel}" /></span></c:if><c:if test="${m.role != 'ADMIN'}"><c:out value="${m.roleLabel}" /></c:if></td>
+				<td><span class="admin_badge" data-state="${m.statusLabel}"><c:out value="${m.statusLabel}" /></span></td>
+				<td class="col_date"><fmt:formatDate value="${m.createdAt}" pattern="yyyy-MM-dd" /></td>
+				<td class="col_action">
 					<c:choose>
-						<c:when test="${m.status == 'LEFT'}">탈퇴</c:when>
+						<c:when test="${m.status == 'LEFT'}"><span class="admin_sub">처리 끝</span></c:when>
 						<c:when test="${m.role != 'USER'}">-</c:when>
 						<c:otherwise>
 							<form action="${ctx}/admin/members" method="post">
