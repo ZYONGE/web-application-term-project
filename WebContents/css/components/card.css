@@ -150,6 +150,22 @@
 	margin-bottom: var(--space-md);
 }
 
+/*구성 태그를 3줄 높이로 고정 — 문구 길이와 무관하게 모든 카드의 버튼 위치·크기가 같게 (머슬팩 등 짧은 팩도 동일)*/
+.prodcard > a + span.prodcard_badge,
+.prodcard > span.prodcard_badge:first-of-type {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	box-orient: vertical;
+	line-clamp: 3;
+	align-content: start;
+	width: 100%;
+	min-height: calc(var(--line-height-base) * 3 * var(--font-size-small));
+	max-height: calc(var(--line-height-base) * 3 * var(--font-size-small));
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
 .prodcard > .btn:hover {
 	background-color: var(--color-primary);
 	color: var(--color-text-inverse);
