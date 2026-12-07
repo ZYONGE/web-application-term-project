@@ -199,6 +199,11 @@ public abstract class BaseServlet extends HttpServlet {
 		request.getSession().setAttribute("flashError", message);
 	}
 
+	/* 다음 화면에서 alert 창으로 한 번 보여줄 알림 (장바구니 담기) */
+	protected void flashAlert(HttpServletRequest request, String message) {
+		request.getSession().setAttribute("flashAlert", message);
+	}
+
 	/* ---------- 로그인 · 파라미터 ---------- */
 
 	protected Member loginMember(HttpServletRequest request) {

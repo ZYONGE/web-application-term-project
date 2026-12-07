@@ -90,6 +90,14 @@
   <p class="toast"><c:out value="${sessionScope.flashMessage}" /></p>
   <c:remove var="flashMessage" scope="session" />
 </c:if>
+<c:if test="${not empty sessionScope.flashAlert}">
+  <%-- 장바구니 담기 결과 — 화면이 뜬 뒤 alert 창으로 --%>
+  <span id="flashAlert" hidden data-message="<c:out value='${sessionScope.flashAlert}' />"></span>
+  <script>window.addEventListener("load", function () {
+    alert(document.getElementById("flashAlert").dataset.message);
+  });</script>
+  <c:remove var="flashAlert" scope="session" />
+</c:if>
 <c:if test="${not empty sessionScope.flashError}">
   <p class="toast toast_error"><c:out value="${sessionScope.flashError}" /></p>
   <c:remove var="flashError" scope="session" />

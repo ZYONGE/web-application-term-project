@@ -82,11 +82,9 @@
 		</tr>
 	</table>
 	<h3>결제 수단</h3>
-	<p class="order_method">
-		<label><input type="radio" name="method" value="카드" checked> 카드</label>
-		<label><input type="radio" name="method" value="무통장"> 무통장</label>
-		<label><input type="radio" name="method" value="간편결제"> 간편결제</label>
-	</p>
+	<%-- 카드 · 간편결제는 토스페이먼츠 결제창에서 고른다 (승인 후 실제 수단으로 저장) --%>
+	<input type="hidden" name="method" value="카드">
+	<p class="field_help">결제하기를 누르면 토스페이먼츠 결제창이 열립니다. 카드 또는 간편결제(토스페이 · 카카오페이 등)를 고르세요.</p>
 	<h3>결제 금액</h3>
 	<table class="formtable">
 		<tr><th>상품 합계</th><td><fmt:formatNumber value="${totalPrice}" pattern="#,##0" />원</td></tr>

@@ -37,4 +37,12 @@
       value="http://localhost:31434/api/generate" />
   <Environment name="llm/ollamaModel" type="java.lang.String" override="false"
       value="gemma3:12b" />
+  <!--
+    토스페이먼츠 테스트 결제 — 개발자센터 API 키 > 테스트 > "API 개별 연동 키" (test_ck_ / test_sk_).
+    값이 없거나 테스트 키가 아니면 카드 결제도 예전처럼 바로 결제완료로 처리한다.
+  -->
+  <Environment name="toss/clientKey" type="java.lang.String" override="false"
+      value="CHANGE_ME_TEST_CK" />
+  <Environment name="toss/secretKey" type="java.lang.String" override="false"
+      value="CHANGE_ME_TEST_SK" />
 </Context>

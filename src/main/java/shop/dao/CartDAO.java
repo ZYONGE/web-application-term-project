@@ -24,6 +24,11 @@ public class CartDAO {
 		return DB.number("SELECT COUNT(*) FROM cart WHERE member_id = ?", memberId);
 	}
 
+	/* 장바구니에 이미 담긴 일수 (없으면 0) */
+	public static int quantity(int memberId, int productId) throws SQLException {
+		return DB.number("SELECT quantity FROM cart WHERE member_id = ? AND product_id = ?", memberId, productId);
+	}
+
 	/* 담기 — 이미 담긴 상품이면 일수를 새 값으로 바꾼다 */
 	public static void add(int memberId, int productId, int days) throws SQLException {
 		DB.update("INSERT INTO cart (member_id, product_id, quantity) VALUES (?, ?, ?)"

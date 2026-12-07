@@ -99,11 +99,19 @@ public class CartServlet extends BaseServlet {
 				if (!p.isOnSale()) {
 					throw new Fail("현재 구매할 수 없는 상품입니다.");
 				}
-				if (p.getStock() < days) {
-					throw new Fail("재고가 " + p.getStock() + "포 남았습니다. " + p.getStock() + "일분까지 담을 수 있습니다.");
+				/* 이미 담긴 상품이면 일수를 더한다 (최대 일수 · 재고 안에서) */
+				int had = CartDAO.quantity(memberId, productId);
+				int sum = had + days;
+				if (had > 0 && sum > ConfigDAO.maxDays()) {
+					throw new Fail("장바구니에 이미 " + had + "일분이 있습니다. 최대 " + ConfigDAO.maxDays() + "일분까지 담을 수 있습니다.");
 				}
-				CartDAO.add(memberId, productId, days);
-				flash(request, days + "일분을 장바구니에 담았습니다.");
+				if (p.getStock() < sum) {
+					throw new Fail("재고가 " + p.getStock() + "포 남았습니다. " + p.getStock() + "일분까지 담을 수 있습니다."
+							+ (had > 0 ? " (장바구니에 이미 " + had + "일분)" : ""));
+				}
+				CartDAO.add(memberId, productId, sum);
+				flashAlert(request, had > 0 ? "이미 담긴 상품이라 " + had + "일분 → " + sum + "일분으로 늘렸습니다."
+						: days + "일분을 장바구니에 담았습니다.");
 				back(request, response, "/cart/list");
 				return;
 			case "/cart/addAll":
@@ -137,7 +145,11 @@ public class CartServlet extends BaseServlet {
 				return;
 			}
 		} catch (Fail e) {
-			flashError(request, e.getMessage());
+			if (request.getServletPath().equals("/cart/add")) {
+				flashAlert(request, e.getMessage());
+			} else {
+				flashError(request, e.getMessage());
+			}
 		}
 		redirect(request, response, "/cart/list");
 	}
