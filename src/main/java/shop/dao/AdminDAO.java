@@ -70,6 +70,24 @@ public class AdminDAO {
 		return list;
 	}
 
+	/*
+	  from ~ to 상품별 매출 — 모든 상품(판매 0건 포함)의 판매 포 수 · 주문 건수 · 매출(단가 × 포 수)과 현재 재고.
+	  정상 주문만 센다. sort: amount(매출순, 기본) · quantity(판매량순) · stock(재고 적은 순)
+	*/
+	public static List<Map<String, Object>> productSales(LocalDate from, LocalDate to, String sort) throws SQLException {
+		String order = "quantity".equals(sort) ? "quantity DESC" : "stock".equals(sort) ? "p.stock" : "amount DESC";
+		return DB.maps("SELECT p.product_id, p.name, p.product_type, p.price, p.stock, p.status, c.name AS category_name,"
+			+ " IFNULL(s.order_count, 0) AS order_count, IFNULL(s.quantity, 0) AS quantity, IFNULL(s.amount, 0) AS amount"
+			+ " FROM product p JOIN category c ON c.category_id = p.category_id"
+			+ " LEFT JOIN (SELECT oi.product_id, COUNT(DISTINCT oi.order_id) AS order_count,"
+			+ "   SUM(oi.quantity) AS quantity, SUM(oi.price * oi.quantity) AS amount"
+			+ "   FROM order_item oi JOIN orders o ON o.order_id = oi.order_id"
+			+ "   WHERE o.order_status = '정상' AND o.ordered_at >= ? AND o.ordered_at < ?"
+			+ "   GROUP BY oi.product_id) s ON s.product_id = p.product_id"
+			+ " ORDER BY " + order + ", p.product_id",
+			Date.valueOf(from), Date.valueOf(to.plusDays(1)));
+	}
+
 	/* 첫 매출일 — 매출이 하나도 없으면 null */
 	public static LocalDate firstSalesDate() throws SQLException {
 		String first = DB.text("SELECT MIN(sales_date) FROM v_sales_daily");

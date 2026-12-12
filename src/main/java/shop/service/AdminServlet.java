@@ -23,7 +23,7 @@ import shop.model.Member;
 import shop.model.Review;
 
 /* 관리자 — 대시보드 · 매출 분석 · 주문 배송 · 회원 · 공지 · 문의 답변 · 리뷰 */
-@WebServlet({ "/admin/dashboard", "/admin/sales", "/admin/orders", "/admin/members", "/admin/notices", "/admin/qna", "/admin/reviews" })
+@WebServlet({ "/admin/dashboard", "/admin/sales", "/admin/product-sales", "/admin/orders", "/admin/members", "/admin/notices", "/admin/qna", "/admin/reviews" })
 public class AdminServlet extends BaseServlet {
 
 	private static final long serialVersionUID = 1L;
@@ -72,6 +72,11 @@ public class AdminServlet extends BaseServlet {
 		case "/admin/sales":
 			salesPage(request);
 			render(request, response, "admin/sales", "매출 분석");
+			break;
+		case "/admin/product-sales":
+			salesPage(request);
+			productSalesPage(request);
+			render(request, response, "admin/product_sales", "상품별 매출");
 			break;
 		default:
 			request.setAttribute("summary", AdminDAO.summary());
@@ -140,6 +145,46 @@ public class AdminServlet extends BaseServlet {
 		request.setAttribute("total", total);
 		request.setAttribute("prev", prev);
 		request.setAttribute("changeRate", before > 0 ? Math.round((now - before) * 1000.0 / before) / 10.0 : null);
+	}
+
+	/*
+	  상품별 매출 — salesPage 가 정한 기간(from ~ to)의 상품별 판매와 재고.
+	  행마다 매출 비중(%)과 재고 소진 예상 일수(재고 ÷ 기간 하루 평균 판매 포 수)를 붙이고, 위 지표 카드용 합계를 만든다.
+	*/
+	private void productSalesPage(HttpServletRequest request) throws SQLException {
+		String sort = param(request, "sort", "amount");
+		sort = "quantity".equals(sort) || "stock".equals(sort) ? sort : "amount";
+		int threshold = ConfigDAO.number("LOW_STOCK_THRESHOLD", 30);
+		long days = (Long) request.getAttribute("days");
+		List<Map<String, Object>> rows = AdminDAO.productSales(LocalDate.parse((String) request.getAttribute("from")),
+				LocalDate.parse((String) request.getAttribute("to")), sort);
+		long amount = 0, quantity = 0, sold = 0, soldout = 0, low = 0;
+		for (Map<String, Object> row : rows) {
+			long a = ((Number) row.get("amount")).longValue();
+			long q = ((Number) row.get("quantity")).longValue();
+			long stock = ((Number) row.get("stock")).longValue();
+			amount += a;
+			quantity += q;
+			sold += q > 0 ? 1 : 0;
+			soldout += stock == 0 ? 1 : 0;
+			low += stock > 0 && stock <= threshold ? 1 : 0;
+			row.put("daysLeft", q > 0 ? (Long) (stock * days / q) : null);
+		}
+		for (Map<String, Object> row : rows) {
+			long a = ((Number) row.get("amount")).longValue();
+			row.put("share", amount > 0 ? Math.round(a * 1000.0 / amount) / 10.0 : 0.0);
+		}
+		Map<String, Object> sum = new LinkedHashMap<String, Object>();
+		sum.put("amount", amount);
+		sum.put("quantity", quantity);
+		sum.put("sold", sold);
+		sum.put("unsold", rows.size() - sold);
+		sum.put("soldout", soldout);
+		sum.put("low", low);
+		request.setAttribute("sort", sort);
+		request.setAttribute("products", rows);
+		request.setAttribute("productTotal", sum);
+		request.setAttribute("lowStockThreshold", threshold);
 	}
 
 	/* 일별 매출 행을 더한 합계 — 주문 수 · 상품금액 · 배송비 · 합계 · 주문 있는 날 수 · 평균 주문 금액 */

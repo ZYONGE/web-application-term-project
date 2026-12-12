@@ -11,6 +11,7 @@
   <ul class="admin_nav">
     <li><a href="${ctx}/admin/dashboard">대시보드</a></li>
     <li><a href="${ctx}/admin/sales">매출 분석</a></li>
+    <li><a href="${ctx}/admin/product-sales">상품별 매출</a></li>
   </ul>
   <p class="admin_side_group">상품</p>
   <ul class="admin_nav">

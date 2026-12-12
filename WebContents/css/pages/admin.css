@@ -595,3 +595,27 @@
 .admin_llm .field_help {
 	margin-top: 0;
 }
+
+/* ---------- 상품별 매출 (admin/product_sales.jsp) ---------- */
+
+/*정렬 버튼 — 표 위*/
+.admin_sort {
+	margin-bottom: var(--space-sm);
+}
+
+/*매출 비중 막대 — 바탕 위에 비중만큼 채운다 (숫자도 옆에 함께 쓴다)*/
+.admin_share {
+	display: inline-block;
+	width: 80px;
+	height: 8px;
+	vertical-align: middle;
+	background-color: var(--color-border);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.admin_share span {
+	display: block;
+	height: 100%;
+	background-color: var(--color-primary);
+}
