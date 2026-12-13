@@ -62,11 +62,11 @@ final class TossPay {
 		return ok ? text(p, "method") : null;
 	}
 
-	/* 결제 취소 — 승인 뒤 주문 저장이 실패했을 때 돈을 돌려준다 */
-	static void cancel(String paymentKey, String reason) {
+	/* 결제 취소 — 주문 저장 실패 · 주문 취소 때 돈을 돌려준다. 토스가 받아 주면 true */
+	static boolean cancel(String paymentKey, String reason) {
 		JsonObject body = new JsonObject();
 		body.addProperty("cancelReason", reason.length() <= 200 ? reason : reason.substring(0, 200));
-		call(paymentKey + "/cancel", body, null);
+		return call(paymentKey + "/cancel", body, "cancel-" + paymentKey) != null;
 	}
 
 	/* 토스 API 호출 — 200 이면 응답 JSON, 아니면 null (오류 내용은 서버 로그로) */

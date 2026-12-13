@@ -165,7 +165,7 @@ public class OrderServlet extends BaseServlet {
 					throw new Fail("'" + item.getProductName() + "' 의 재고가 부족합니다. 장바구니를 다시 확인하세요.");
 				}
 			}
-			OrderDAO.insertPaymentAndDelivery(orderId, form.get("method"), total + fee);
+			OrderDAO.insertPaymentAndDelivery(orderId, form.get("method"), total + fee, form.get("paymentKey"));
 			CartDAO.clear(memberId);
 			DB.commit();
 			return orderId;
@@ -261,6 +261,7 @@ public class OrderServlet extends BaseServlet {
 			return;
 		}
 		form.put("method", "간편결제".equals(paidBy) ? "간편결제" : "카드");
+		form.put("paymentKey", paymentKey);
 		try {
 			int orderId = pay(form, memberId);
 			request.getSession().setAttribute("justPaidOrderId", orderId);
@@ -298,6 +299,7 @@ public class OrderServlet extends BaseServlet {
 	/*
 	  주문 취소 (회원 · 관리자 공용) — 발송 전(결제완료 · 상품준비)만.
 	  주문 취소 + 결제 환불 + 재고 되돌리기를 한 트랜잭션으로.
+	  토스로 결제한 주문은 토스 결제도 취소하고, 토스가 거절하면 전부 되돌린다.
 	*/
 	static void cancel(int orderId, int actorId, boolean admin) throws SQLException {
 		Order order = OrderDAO.detail(orderId, 0);
@@ -324,6 +326,10 @@ public class OrderServlet extends BaseServlet {
 			OrderDAO.setPayStatus(orderId, true);
 			for (Item item : order.getItems()) {
 				ProductDAO.increaseStock(item.getProductId(), item.getQuantity());
+			}
+			String paymentKey = OrderDAO.paymentKey(orderId);
+			if (paymentKey != null && !TossPay.cancel(paymentKey, "주문 취소")) {
+				throw new Fail("토스 결제 취소에 실패했습니다. 잠시 후 다시 시도해 주세요.");
 			}
 			if (admin) {
 				AdminDAO.adminLog(actorId, "ORDER_CANCEL", "orders", orderId,

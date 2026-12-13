@@ -414,6 +414,7 @@ CREATE TABLE payment (
     payment_id  INT UNSIGNED NOT NULL AUTO_INCREMENT,
     order_id    INT UNSIGNED NOT NULL,
     method      ENUM('카드', '무통장', '간편결제') NOT NULL,
+    payment_key VARCHAR(200) NULL,          -- 토스 결제키 (토스로 결제한 주문만, 주문 취소 때 토스 환불에 쓴다)
     amount      INT UNSIGNED NOT NULL,
     pay_status  ENUM('완료', '환불') NOT NULL DEFAULT '완료',
     paid_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,

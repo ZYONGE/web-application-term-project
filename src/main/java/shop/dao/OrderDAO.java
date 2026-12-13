@@ -105,9 +105,11 @@ public class OrderDAO {
 				item.getQuantity(), trackSnapshot);
 	}
 
-	/* 결제 기록 + 배송 시작(결제완료) */
-	public static void insertPaymentAndDelivery(int orderId, String method, int amount) throws SQLException {
-		DB.update("INSERT INTO payment (order_id, method, amount, pay_status) VALUES (?, ?, ?, '완료')", orderId, method, amount);
+	/* 결제 기록 + 배송 시작(결제완료) — paymentKey 는 토스 결제키 (토스를 안 거쳤으면 null) */
+	public static void insertPaymentAndDelivery(int orderId, String method, int amount, String paymentKey)
+			throws SQLException {
+		DB.update("INSERT INTO payment (order_id, method, amount, pay_status, payment_key) VALUES (?, ?, ?, '완료', ?)",
+				orderId, method, amount, paymentKey);
 		int deliveryId = DB.insert("INSERT INTO delivery (order_id, status, paid_at) VALUES (?, '결제완료', NOW())", orderId);
 		addHistory(deliveryId, null, "결제완료", null);
 	}
@@ -130,6 +132,11 @@ public class OrderDAO {
 					+ " WHERE order_id = ? AND pay_status = '완료'", orderId);
 		}
 		return DB.update("UPDATE payment SET pay_status = '완료', refunded_at = NULL WHERE order_id = ?", orderId);
+	}
+
+	/* 주문의 토스 결제키 (토스를 안 거친 주문이면 null) */
+	public static String paymentKey(int orderId) throws SQLException {
+		return DB.text("SELECT payment_key FROM payment WHERE order_id = ?", orderId);
 	}
 
 	/* 배송의 지금 단계 (배송 정보가 없으면 null) */
