@@ -224,6 +224,15 @@
 	outline-offset: -3px;
 }
 
+/*배경 아트에 문구가 포함됨 — 슬라이드의 HTML 문구는 숨김 (이미지로 대체)*/
+.main_banner_slide .main_banner_copy,
+.main_banner_slide .main_banner_label,
+.main_banner_slide .main_banner_title,
+.main_banner_slide .main_banner_sub,
+.main_banner_slide .mc_label {
+	display: none !important;
+}
+
 /*톤 — 다크틸 / 틸 / 볼트옐로우(먹색 글자) / 딥틸 (이미지 없이 그라데이션만)*/
 .main_banner_tone1 {
 	background: radial-gradient(circle at 80% 20%, #1f7a72 0%, transparent 55%), linear-gradient(160deg, #0D5C5C 0%, #063838 100%);
