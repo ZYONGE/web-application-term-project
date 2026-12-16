@@ -540,8 +540,6 @@ WebApplication_TermProject/
 ├── sql/                             # 00_create_database · schema · data · llm_summary · llm_test_data · review_data · product_detail
 ├── tools/llm/                       # start-relay.sh (GPU 서버 중계) · check-server.sh (연결 확인)
 ├── k8s/llm-relay.yaml               # 학교 클러스터의 중계 파드
-├── AGENTS.md                        # AI 에이전트 작업 규칙
-├── DECISIONS.md                     # 커밋 결정 이력
 ├── .settings/ · .classpath · .project   # Eclipse 프로젝트 설정
 ├── LICENSE
 ├── .gitignore
@@ -569,7 +567,7 @@ WebApplication_TermProject/
 ### DB 초기화
 
 ```bash
-# 1) 관리자 계정으로 한 번 — shopdb 생성 + 개발 계정 권한
+# 1) 관리자 계정으로 한 번 — shopdb 생성 + 개발 계정 권한 (파일 안의 CHANGE_ME_USER 를 개발 계정으로 바꾼 뒤)
 mysql -uroot -p < sql/00_create_database.sql
 
 # 2) 개발 계정으로 — 아래 순서대로 (재실행하면 샘플 데이터로 초기화된다)

@@ -3,12 +3,13 @@
 --
 --   실행 주체 : root 등 CREATE/GRANT 권한이 있는 계정
 --   실행 대상 : localhost MySQL 9.6.0
+--   실행 전   : CHANGE_ME_USER 를 자기 개발 계정(context.xml 의 username)으로 바꾼다
 --
 -- 왜 별도 파일인가
---   개발 계정 '2023314009'@'localhost' 의 전역 권한은 USAGE 한 줄이 전부다.
+--   개발 계정 'CHANGE_ME_USER'@'localhost' 의 전역 권한은 USAGE 한 줄이 전부다.
 --       SELECT * FROM information_schema.user_privileges
---        WHERE grantee LIKE '%2023314009%';
---       → '2023314009'@'localhost' | def | USAGE | NO
+--        WHERE grantee LIKE '%CHANGE_ME_USER%';
+--       → 'CHANGE_ME_USER'@'localhost' | def | USAGE | NO
 --   전역 CREATE 권한이 없어 어떤 이름으로도 CREATE DATABASE 가 거부된다.
 --       ERROR 1044 (42000): Access denied ... to database 'shopdb'
 --   따라서 DB 생성과 권한 부여는 관리자가 한 번 해주어야 하고,
@@ -23,11 +24,11 @@ CREATE DATABASE IF NOT EXISTS shopdb
     COLLATE utf8mb4_unicode_ci;
 
 GRANT ALL PRIVILEGES ON shopdb.*
-    TO '2023314009'@'localhost';
+    TO 'CHANGE_ME_USER'@'localhost';
 
 FLUSH PRIVILEGES;
 
 -- 확인용 --------------------------------------------------------
--- SHOW GRANTS FOR '2023314009'@'localhost';
+-- SHOW GRANTS FOR 'CHANGE_ME_USER'@'localhost';
 --   기대 결과에 아래 한 줄이 추가되어 있어야 한다.
---   GRANT ALL PRIVILEGES ON `shopdb`.* TO `2023314009`@`localhost`
+--   GRANT ALL PRIVILEGES ON `shopdb`.* TO `CHANGE_ME_USER`@`localhost`
