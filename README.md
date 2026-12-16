@@ -68,7 +68,8 @@
 - **컨셉**: 커스텀 영양제 쇼핑몰. 판매 단위는 1포(하루분)이고 장바구니 수량은 섭취 일수다. 낱개 영양제 38종과 미리 구성한 트랙 패키지 11종을 팔고, 사용자가 직접 낱개를 골라 조합을 만들 수 있다. 함께 먹으면 안 되는 조합과 같은 영양제를 두 번 먹게 되는 조합에는 경고를 띄운다.
 - **아키텍처**: `model` · `dao` · `service`(서블릿) · `llm` 4패키지 MVC. 뷰는 `WebContents/{기능}/*.jsp` + JSTL
 - **DB 연동**: Tomcat JNDI DataSource `jdbc/shop` (commons-dbcp 커넥션 풀) · MySQL 9.6 · 스키마 `shopdb`
-- **인증 방식**: 세션 로그인 + 2역할 완전 격리 (`USER` 구매 / `ADMIN` 상품 · 주문 관리)
+- **인증 방식**: 세션 로그인 + 2역할 완전 격리 (`USER` 구매 / `ADMIN` 관리자 콘솔만)
+- **결제**: 토스페이먼츠 테스트 결제(카드 · 간편결제). 테스트 키가 없으면 결제창 없이 바로 결제완료
 - **AI 기능**: 학교 GPU 서버의 Ollama(`gemma3:12b`)로 상품 설명 요약 · 리뷰 요약 · 연관 상품 추천
 
 ---
@@ -77,10 +78,10 @@
 
 | 계층 | 구성 요소 | 역할 |
 |---|---|---|
-| Controller | `shop.service` — `*Servlet` 10개 + `BaseServlet` | `@WebServlet` 정확 일치 매핑, 입장 검사(로그인 · 역할 · 점검 모드), 입력 검사 · 업무 규칙 · 트랜잭션, JSP forward |
+| Controller | `shop.service` — `*Servlet` 10개 + `BaseServlet` · `TossPay` | `@WebServlet` 정확 일치 매핑, 입장 검사(로그인 · 역할 · 점검 모드), 입력 검사 · 업무 규칙 · 트랜잭션, JSP forward. `TossPay` 는 토스 결제 승인 · 취소 API 호출 |
 | Model | `shop.model` (12) · `shop.dao` (11) | `model` 은 테이블 한 행을 담는 객체, `dao` 는 SQL 실행. `DB` 가 커넥션 · 트랜잭션 · 결과 → 객체 변환을 맡는다 |
-| View | `WebContents/{기능}/*.jsp` (39) | JSTL · EL 렌더링만. 팝업은 `<dialog>` 인페이지 모달 |
-| LLM | `shop.llm` (6) | `OllamaClient` 로 모델 호출, `LlmWorker`(`@WebListener`) 가 요약을 백그라운드에서 만든다 |
+| View | `WebContents/{기능}/*.jsp` (42) | JSTL · EL 렌더링만. 팝업은 `<dialog>` 인페이지 모달 |
+| LLM | `shop.llm` (6) · `shop.llm.prompt` (3) | `OllamaClient` 로 모델 호출, `LlmWorker`(`@WebListener`) 가 요약을 백그라운드에서 만든다 |
 | Filter | `web.xml` | UTF-8 요청 · 응답 인코딩, CSS · JS 재검증(`ExpiresFilter`), 404 · 500 오류 페이지 |
 
 ```
@@ -98,7 +99,7 @@
 
 ### ERD
 
-테이블 22 · 뷰 5 · FK 29 · UNIQUE 11 · CHECK 6. 설계 근거는 [sql/schema.sql](sql/schema.sql) 의 주석에 있다.
+테이블 22 · 뷰 5 · FK 29 · UNIQUE 11 · CHECK 10. 설계 근거는 [sql/schema.sql](sql/schema.sql) 의 주석에 있다.
 
 ```mermaid
 erDiagram
@@ -244,6 +245,7 @@ erDiagram
     int payment_id PK
     int order_id FK,UK
     enum method "카드/무통장/간편결제"
+    varchar payment_key "토스 결제키"
     int amount
     enum pay_status "완료/환불"
     datetime paid_at
@@ -334,7 +336,7 @@ erDiagram
 | `combo` · `combo_item` | 내 조합 (직접 고른 낱개 묶음) | `name` · `days` · 구성 낱개 |
 | `orders` | 주문 | `order_no` · `member_id` · `total_price` · `delivery_fee` · `order_status` · 배송지 · `canceled_at` |
 | `order_item` | 주문 상품 (주문 시점 스냅샷) | `product_name` · `price` · `quantity` · `track_snapshot`(트랙 구성) |
-| `payment` | 결제 (모의) | `method` · `amount` · `pay_status` · `refunded_at` |
+| `payment` | 결제 (토스 테스트 결제) | `method` · `payment_key`(토스 결제키, 취소 때 사용) · `amount` · `pay_status` · `refunded_at` |
 | `delivery` | 배송 | `status` · `courier` · `tracking_no` · 단계별 시각 |
 | `delivery_history` | 배송 상태 이력 (주문 상세 타임라인) | `prev_status` · `new_status` · `changed_by`(NULL 이면 시스템) |
 | `review` | 리뷰 (구매 건당 1회) | `item_id` · `product_id` · `rating` · `content` |
@@ -380,14 +382,17 @@ erDiagram
 ### 고객 (USER)
 
 - 회원가입(아이디 중복 확인 · 실시간 입력 안내) · 로그인 · 정보 수정 · 비밀번호 변경 · 탈퇴
-- 장바구니(수량 = 섭취 일수) · 찜 · 내 조합 저장 / 삭제
+- 장바구니(수량 = 섭취 일수, 같은 상품을 다시 담으면 최대 일수 안에서 일수를 더한다) · 찜 · 내 조합 저장 / 삭제
 - 동시 섭취 경고 — 담은 상품끼리(트랙은 구성품으로 펼쳐서) 금지 조합 · 중복 섭취를 알린다
-- 주문서(카카오 우편번호 검색) → 모의 결제 → 주문 완료 · 주문 내역 · 상세(배송 타임라인) · 취소(결제완료 · 상품준비 단계만)
+- 주문서(카카오 우편번호 검색) → 토스 결제창(카드 · 간편결제) → 주문 완료 · 주문 내역 · 상세(배송 타임라인) · 취소(결제완료 · 상품준비 단계만, 토스 결제도 함께 취소)
 - 배송지 관리(기본 배송지) · 리뷰 작성(배송완료 건, 구매 건당 1회) · 상품 문의(비밀글)
 
 ### 관리자 (ADMIN)
 
-- 대시보드 — 일별 매출 · 배송 단계별 건수 · 재고 부족
+- 관리자는 로그인하면 관리자 콘솔(왼쪽 메뉴: 운영 · 상품 · 주문/고객 · 콘텐츠)만 쓴다. 고객 화면은 콘솔 첫 화면으로 보낸다
+- 대시보드 — 지표 카드 · 배송 단계 흐름 · 최근 7일 매출 · 재고 부족
+- 매출 분석 — 기간(7 · 30 · 90일 · 이번 달 · 지난 달 · 전체 · 직접 선택)별 총 매출 · 주문 수 · 평균 주문 금액, 직전 기간 대비 증감, 일별 매출 그래프 · 표
+- 상품별 매출 — 같은 기간 선택으로 상품별 주문 건수 · 판매 포 수 · 매출 · 비중 · 재고 · 소진 예상 일수, 매출순 · 판매량순 · 재고순 정렬
 - 상품 관리(대표 · 추가 이미지 업로드, 트랙 구성, 숨김) · 카테고리 · 금지 조합
 - 주문 · 배송 관리 — 단계 전이(배송중으로 넘길 때 운송장 입력) · 주문 취소
 - 회원 검색 · 탈퇴 처리, 공지 관리, 문의 답변, 리뷰 삭제
@@ -413,7 +418,7 @@ try {
 			throw new Fail("'" + item.getProductName() + "' 의 재고가 부족합니다.");
 		}
 	}
-	OrderDAO.insertPaymentAndDelivery(orderId, method, total + fee);
+	OrderDAO.insertPaymentAndDelivery(orderId, method, total + fee, paymentKey);
 	CartDAO.clear(memberId);
 	DB.commit();
 } finally {
@@ -421,15 +426,24 @@ try {
 }
 ```
 
+### 토스 테스트 결제
+
+`context.xml` 의 `toss/clientKey` · `toss/secretKey` 가 테스트 키(`test_ck_` · `test_sk_`)일 때만 토스 결제창을 쓴다. 키가 없으면 위 트랜잭션을 바로 실행한다.
+
+1. `/order/pay` — 주문서 입력값과 결제 금액을 세션에 담고 `order/toss.jsp` 에서 토스 결제창을 연다.
+2. `/order/toss/success` — 토스가 돌려준 주문번호 · 금액이 세션 값, 지금 장바구니 금액과 같은지 확인하고 승인 API(`TossPay.confirm`)를 부른다.
+3. 승인되면 위 결제 트랜잭션으로 주문을 저장하고 `payment_key` 를 남긴다. 저장이 실패하면(재고 부족 등) 토스 결제를 취소한다.
+4. 주문 취소(회원 · 관리자) 때는 `payment_key` 로 토스 결제 취소 API 도 부르고, 토스가 거절하면 주문 취소 전체를 되돌린다.
+
 ### 2역할 완전 격리
 
 | 경로 | 비로그인 | USER | ADMIN |
 |---|---|---|---|
-| 공개 탐색 (메인 · 상품 · 조합 맞추기 · 공지) | ○ | ○ | ○ |
-| 구매 (`/cart` · `/order` · `/mypage` · `/wish`) | 로그인으로 | ○ | ✕ |
+| 공개 탐색 (메인 · 상품 · 조합 맞추기 · 공지) | ○ | ○ | 콘솔로 |
+| 구매 (`/cart` · `/order` · `/mypage` · `/wish`) | 로그인으로 | ○ | 콘솔로 |
 | `/admin/*` | 로그인으로 | ✕ | ○ |
 
-`BaseServlet` 이 모든 요청 앞에서 검사한다. 가입은 항상 `USER` 이고, `ADMIN` 계정은 `data.sql` 로만 만든다. 역할은 생성 후 바뀌지 않는다. 로그인 후에는 원래 보던 화면으로 돌아가되, 그 역할이 들어갈 수 있는 주소일 때만 돌아간다.
+`BaseServlet` 이 모든 요청 앞에서 검사한다. 관리자는 `/admin/*` 과 로그아웃만 쓰고, 그 밖의 주소는 관리자 대시보드로 보낸다. 가입은 항상 `USER` 이고, `ADMIN` 계정은 `data.sql` 로만 만든다. 역할은 생성 후 바뀌지 않는다. 로그인 후에는 원래 보던 화면으로 돌아가되, 그 역할이 들어갈 수 있는 주소일 때만 돌아간다.
 
 ### 노출 규칙
 
@@ -469,9 +483,9 @@ Ollama 응답이 수십 초 ~ 3분이라 화면을 그릴 때 모델을 부르�
 | 공개 · USER | `/custom` · `/mypage/combo` · `/mypage/combo/save` · `/mypage/combo/delete` | `CustomServlet` | `custom/index.jsp` · `mypage/combo.jsp` |
 | 공개 · ADMIN | `/llm/related` (JSON) · `/admin/llm/refresh` | `LlmServlet` | — |
 | USER | `/cart/list` · `/cart/add` · `/cart/addAll` · `/cart/update` · `/cart/delete` · `/wish/toggle` · `/wish/remove` | `CartServlet` | `cart/list.jsp` |
-| USER | `/order/form` · `/order/pay` · `/order/complete` · `/order/list` · `/order/view` · `/order/cancel` | `OrderServlet` | `order/*.jsp` |
+| USER | `/order/form` · `/order/pay` · `/order/toss/success` · `/order/toss/fail` · `/order/complete` · `/order/list` · `/order/view` · `/order/cancel` | `OrderServlet` | `order/*.jsp` (토스 결제창 `order/toss.jsp`) |
 | USER | `/mypage` · `/mypage/edit` · `/mypage/password` · `/mypage/leave` · `/mypage/address` · `/mypage/wishlist` · `/mypage/review` · `/mypage/qna` | `MypageServlet` | `mypage/*.jsp` |
-| ADMIN | `/admin/dashboard` · `/admin/orders` · `/admin/members` · `/admin/notices` · `/admin/qna` · `/admin/reviews` | `AdminServlet` | `admin/*.jsp` |
+| ADMIN | `/admin/dashboard` · `/admin/sales` · `/admin/product-sales` · `/admin/orders` · `/admin/members` · `/admin/notices` · `/admin/qna` · `/admin/reviews` | `AdminServlet` | `admin/*.jsp` |
 | ADMIN | `/admin/products` · `/admin/categories` · `/admin/conflicts` | `AdminProductServlet` | `admin/*.jsp` |
 
 팝업(문의 · 리뷰 · 배송지 · 상품 등록 · 카테고리 · 금지 조합 · 운송장 · 답변 · 공지)은 별도 라우트 없이 부모 화면의 `<dialog>` 로 열리고, 부모 화면의 URL 로 제출한다.
@@ -485,8 +499,8 @@ Ollama 응답이 수십 초 ~ 3분이라 화면을 그릴 때 모델을 부르�
 | 항목 | 내용 |
 |---|---|
 | CSS | 20개 — `base`(reset · variables · layout) · `components`(button · card · form · pagination · popup · tab · table · warnbox) · `pages`(화면별 9) |
-| JS | `ui.js`(공통 동작 · 깨진 이미지 대체) · `validate.js`(폼 검증) · `custom.js`(조합 즉시 계산) · `prodtabs.js`(상세 탭) · `banner.js`(기획전 배너) · `llm.js`(AI 추천) · `postcode.js`(카카오 우편번호) |
-| 이미지 | `images/product/` 상품 대표 · 추가 이미지 53 · `images/detail/` 상세 이미지 101 · 로고 · 메인 배너 |
+| JS | `ui.js`(공통 동작 · 깨진 이미지 대체) · `validate.js`(폼 검증) · `custom.js`(조합 즉시 계산) · `prodtabs.js`(상세 탭) · `banner.js`(기획전 배너) · `llm.js`(AI 추천) · `postcode.js`(카카오 우편번호) · `sales.js`(관리자 매출 그래프) |
+| 이미지 | `images/product/` 상품 대표 · 추가 이미지 53 · `images/detail/` 상세 이미지 101 · 로고 · 메인 배너 배경 아트 7 |
 | 팝업 | `<dialog>` 인페이지 모달 (JSP 11개) |
 
 ---
@@ -496,29 +510,29 @@ Ollama 응답이 수십 초 ~ 3분이라 화면을 그릴 때 모델을 부르�
 ```
 WebApplication_TermProject/
 ├── src/main/java/shop/
-│   ├── service/                     # 서블릿 (BaseServlet + 기능별 10개)
+│   ├── service/                     # 서블릿 (BaseServlet + 기능별 10개) · TossPay (토스 결제 API)
 │   ├── dao/                         # SQL 실행 (DB · 기능별 DAO 10개)
 │   ├── model/                       # 테이블 한 행 객체 (12)
-│   └── llm/                         # Ollama 호출 · 백그라운드 요약 (6)
+│   └── llm/                         # Ollama 호출 · 백그라운드 요약 (6) · prompt/ (3)
 ├── WebContents/                     # 웹 루트
 │   ├── main/ · notice/              # 메인 · 점검 안내 · 공지
 │   ├── member/                      # 로그인 · 회원가입
 │   ├── product/                     # 상품 목록 · 상세
 │   ├── custom/                      # 조합 맞추기
 │   ├── cart/                        # 장바구니
-│   ├── order/                       # 주문서 · 완료 · 내역 · 상세
+│   ├── order/                       # 주문서 · 토스 결제창 · 완료 · 내역 · 상세
 │   ├── mypage/                      # 내 정보 · 배송지 · 찜 · 리뷰 · 문의 · 내 조합
-│   ├── admin/                       # 관리자 화면 9개
-│   ├── common/                      # header · footer · 메뉴 · 상품 카드 · 경고 상자 · 페이지 번호 · 오류
+│   ├── admin/                       # 관리자 화면 11개
+│   ├── common/                      # header · footer · 메뉴(마이페이지 · 관리자) · 상품 카드 · 경고 상자 · 페이지 번호 · 오류
 │   ├── css/
 │   │   ├── base/                    # reset · variables(디자인 토큰) · layout
 │   │   ├── components/              # button · card · form · pagination · popup · tab · table · warnbox
 │   │   └── pages/                   # 화면별 스타일
-│   ├── js/                          # 화면 동작 7개
+│   ├── js/                          # 화면 동작 8개
 │   ├── images/                      # 로고 · 배너 · product/ · detail/
 │   ├── upload/                      # 관리자 업로드 이미지 (git 제외)
 │   ├── META-INF/
-│   │   ├── context.xml.example      # DB 풀 · LLM 설정 템플릿 (context.xml 은 git 제외)
+│   │   ├── context.xml.example      # DB 풀 · LLM · 토스 키 설정 템플릿 (context.xml 은 git 제외)
 │   │   └── MANIFEST.MF
 │   └── WEB-INF/
 │       ├── lib/                     # 외부 라이브러리 7개 (WAR 배포 시 포함)
@@ -528,7 +542,6 @@ WebApplication_TermProject/
 ├── k8s/llm-relay.yaml               # 학교 클러스터의 중계 파드
 ├── AGENTS.md                        # AI 에이전트 작업 규칙
 ├── DECISIONS.md                     # 커밋 결정 이력
-├── CLAUDE.md                        # 프로젝트 규약
 ├── .settings/ · .classpath · .project   # Eclipse 프로젝트 설정
 ├── LICENSE
 ├── .gitignore
@@ -565,11 +578,14 @@ for f in schema data llm_summary llm_test_data review_data product_detail; do
 done
 ```
 
+> 2026-12-13 이전에 만든 DB 는 `payment.payment_key` 열이 없다. 처음부터 다시 만들지 않으려면 한 번 실행한다:
+> `ALTER TABLE payment ADD COLUMN payment_key VARCHAR(200) NULL AFTER method;`
+
 ### Eclipse 설정
 
 1. `File > Import > Existing Projects into Workspace` 로 이 폴더를 연다 (Dynamic Web Project, 웹 루트 `WebContents`).
 2. `Window > Preferences > Server > Runtime Environments` 에 Tomcat 9.0 을 추가하고 프로젝트의 Targeted Runtime 으로 고른다.
-3. `WebContents/META-INF/context.xml.example` 을 같은 폴더에 `context.xml` 로 복사하고 DB `username` · `password` 를 채운다. AI 기능을 쓰려면 `llm/ollamaUrl` · `llm/ollamaModel` 도 확인한다.
+3. `WebContents/META-INF/context.xml.example` 을 같은 폴더에 `context.xml` 로 복사하고 DB `username` · `password` 를 채운다. AI 기능을 쓰려면 `llm/ollamaUrl` · `llm/ollamaModel` 도 확인한다. 토스 결제창을 쓰려면 토스페이먼츠 개발자센터의 테스트 "API 개별 연동 키"를 `toss/clientKey` · `toss/secretKey` 에 넣는다 (비워 두면 결제창 없이 바로 결제완료).
 
 ### Run
 
@@ -590,7 +606,7 @@ http://localhost:8080/WebApplication_TermProject/
 ### Deploy (WAR)
 
 1. 이 프로젝트는 localhost 범위에서만 실행한다.
-2. `File > Export > WAR file` 로 묶고, `context.xml` 과 `WEB-INF/lib` 7개가 WAR 에 포함되는지 확인한다.
+2. `File > Export > WAR file` 로 묶고, `context.xml` 과 `WEB-INF/lib` 7개가 WAR 에 포함되는지 확인한다. `context.xml` 에는 DB 계정과 토스 키가 들어 있으므로 WAR 를 다른 사람에게 넘길 때 주의한다.
 3. Tomcat 의 `webapps/` 에 넣으면 컨텍스트 경로는 WAR 파일 이름이 된다.
 
 ---
