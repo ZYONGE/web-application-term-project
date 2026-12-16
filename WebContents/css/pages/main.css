@@ -5,54 +5,7 @@
   사용 중: main_banner_* · main_notice · main_track · main_new (main/index.jsp) / main_maintenance (maintenance.jsp)
 
   순서: 기획전 배너(main_banner) → 트랙 패키지 → 새로 들어온 영양제 → 공지(맨 아래)
-  main_custom(넓은 띠)은 목업 main.html 에서만 쓴다
 */
-
-/*조합 맞추기 진입 — 첫 화면 맨 위 넓은 띠*/
-.main_custom {
-	position: relative;
-	margin-bottom: var(--space-xl);
-	padding-top: var(--space-xl);
-	padding-right: var(--space-xl);
-	padding-bottom: var(--space-xl);
-	padding-left: var(--space-xl);
-	background-color: var(--color-primary-light);
-	border-radius: var(--radius-md);
-	border: 1px solid var(--color-border);
-	background-image: url('../../images/banner_hero.png');
-	background-size: cover;
-	background-position: right center;
-	background-repeat: no-repeat;
-}
-
-/*좌측 텍스트 — 배경 일러스트 위에 얹힘 (좌측 여백 위)*/
-.main_custom_copy {
-	max-width: 46%;
-}
-
-.page_content .main_custom h2 {
-	margin-top: 0px;
-	margin-bottom: var(--space-sm);
-	padding-bottom: 0px;
-	font-size: 30px;
-	border-bottom: 0px;
-}
-
-.main_custom p {
-	margin-bottom: var(--space-lg);
-	color: var(--color-text-weak);
-}
-
-.main_custom p:last-child {
-	display: flex;
-	gap: var(--space-sm);
-	margin-bottom: 0px;
-}
-
-.main_custom .btn {
-	min-width: 160px;
-	min-height: 48px;
-}
 
 /*공지 — 한 줄 목록. 날짜는 오른쪽*/
 .main_notice {

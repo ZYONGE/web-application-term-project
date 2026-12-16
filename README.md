@@ -486,8 +486,7 @@ Ollama 응답이 수십 초 ~ 3분이라 화면을 그릴 때 모델을 부르�
 |---|---|
 | CSS | 20개 — `base`(reset · variables · layout) · `components`(button · card · form · pagination · popup · tab · table · warnbox) · `pages`(화면별 9) |
 | JS | `ui.js`(공통 동작 · 깨진 이미지 대체) · `validate.js`(폼 검증) · `custom.js`(조합 즉시 계산) · `prodtabs.js`(상세 탭) · `banner.js`(기획전 배너) · `llm.js`(AI 추천) · `postcode.js`(카카오 우편번호) |
-| 이미지 | `images/product/` 상품 대표 · 추가 이미지 53 · `images/detail/` 상세 이미지 81 · 로고 · 메인 배너 |
-| 목업 | `mockup/` 10개 — UI 트랙이 마크업을 제시하고 JSP 트랙이 이식한다 |
+| 이미지 | `images/product/` 상품 대표 · 추가 이미지 53 · `images/detail/` 상세 이미지 101 · 로고 · 메인 배너 |
 | 팝업 | `<dialog>` 인페이지 모달 (JSP 11개) |
 
 ---
@@ -517,7 +516,6 @@ WebApplication_TermProject/
 │   │   └── pages/                   # 화면별 스타일
 │   ├── js/                          # 화면 동작 7개
 │   ├── images/                      # 로고 · 배너 · product/ · detail/
-│   ├── mockup/                      # UI 목업 (정적 HTML)
 │   ├── upload/                      # 관리자 업로드 이미지 (git 제외)
 │   ├── META-INF/
 │   │   ├── context.xml.example      # DB 풀 · LLM 설정 템플릿 (context.xml 은 git 제외)
@@ -528,7 +526,6 @@ WebApplication_TermProject/
 ├── sql/                             # 00_create_database · schema · data · llm_summary · llm_test_data · review_data · product_detail
 ├── tools/llm/                       # start-relay.sh (GPU 서버 중계) · check-server.sh (연결 확인)
 ├── k8s/llm-relay.yaml               # 학교 클러스터의 중계 파드
-├── docs/                            # 트랙 문서 · 상태
 ├── AGENTS.md                        # AI 에이전트 작업 규칙
 ├── DECISIONS.md                     # 커밋 결정 이력
 ├── CLAUDE.md                        # 프로젝트 규약
