@@ -3,8 +3,8 @@
 --
 --   대상 DB : shopdb
 --   전제    : sql/schema.sql 적용 후 실행
---   근거    : docs/ERD.md § 4.4 (INSERT 도 FK 의존 순서를 따른다)
---   컨셉    : 커스텀 영양제 (docs/CONCEPT.md). 1포 = 하루 섭취분, 수량 = 섭취 일수
+--   순서    : INSERT 도 FK 의존 순서를 따른다
+--   컨셉    : 커스텀 영양제. 1포 = 하루 섭취분, 수량 = 섭취 일수
 --
 --   ⚠️ 영양제 · 금지 조합 값은 시연용 샘플이다. 일반 정보이며 의학적 조언이 아니다.
 --   실행    : mysql -D shopdb < sql/data.sql   (재실행 가능)
@@ -12,7 +12,7 @@
 --   모든 값은 화면 확인용 가상 데이터다. 실제 개인정보를 쓰지 않는다.
 --   비밀번호는 시연용 테스트 값이며 운영에 쓰지 않는다.
 --
---   ★ 지켜야 하는 것 (ERD § 4.4 · § 8)
+--   ★ 지켜야 하는 것
 --     1. category 는 대분류(parent_id IS NULL)를 먼저 넣는다 — 자기 참조 FK
 --     2. system_config 초기 5건이 없으면 배송비 계산 · 점검 판정 · 일수 상한이 동작하지 않는다
 --     3. ADMIN 계정은 이 스크립트로만 만들어진다 (가입은 항상 USER)
@@ -86,7 +86,7 @@ INSERT INTO member (member_id, login_id, password, name, email, phone, role, sta
 
 -- 2. category -------------------------------------------------------
 --   ★ 대분류(parent_id IS NULL) 먼저. 자기 참조 FK 라 역순이면 걸린다.
---   대분류는 낱개 / 트랙 두 갈래다. 낱개 상품은 1번 밑, 트랙 상품은 2번 밑에만 붙인다 (ERD § 8-12).
+--   대분류는 낱개 / 트랙 두 갈래다. 낱개 상품은 1번 밑, 트랙 상품은 2번 밑에만 붙인다.
 --   ★ 대분류 이름 '낱개 영양제' · '트랙 패키지' 는 AdminService.ROOT_SINGLE · ROOT_TRACK 이 이름으로 찾는다. 바꾸지 않는다.
 INSERT INTO category (category_id, parent_id, name, sort_order) VALUES
     (1, NULL, '낱개 영양제', 1),
@@ -183,7 +183,7 @@ INSERT INTO product (product_id, category_id, product_type, name, price, stock, 
 -- 3-1. track_item ---------------------------------------------------
 --   트랙 1포 = 구성 낱개 1회분씩. track_id 는 TRACK(39~49), item_id 는 SINGLE(1~38) 만.
 --   sort_order 는 기획안에 적힌 순서다.
---   ★ 트랙 구성품끼리는 아래 3-2 의 금지 조합이 없다 (ERD § 8-14).
+--   ★ 트랙 구성품끼리는 아래 3-2 의 금지 조합이 없다.
 INSERT INTO track_item (track_id, item_id, sort_order) VALUES
     (39,  1, 1), (39, 14, 2), (39,  6, 3), (39, 11, 4), (39, 28, 5), (39,  5, 6),               -- 원포올
     (40,  2, 1), (40,  3, 2), (40,  5, 3), (40,  6, 4), (40,  8, 5), (40,  9, 6),               -- 비타민팩
@@ -200,7 +200,7 @@ INSERT INTO track_item (track_id, item_id, sort_order) VALUES
 
 -- 3-2. supplement_conflict ------------------------------------------
 --   ★ product_a < product_b 로 정렬해 넣는다 (CHECK). 두 상품 모두 SINGLE.
---   ★ 트랙 구성품끼리 겹치는 쌍은 넣지 않는다 (ERD § 8-14). 영크크팩에 칼슘 · 아연 · 철분이
+--   ★ 트랙 구성품끼리 겹치는 쌍은 넣지 않는다. 영크크팩에 칼슘 · 아연 · 철분이
 --     함께 들어 있어서 칼슘×철분 · 아연×철분 · 칼슘×아연 쌍은 샘플에서 뺐다.
 --   문구는 시연용 일반 정보다. 화면은 "의학적 조언이 아닙니다" 고지를 함께 띄운다.
 INSERT INTO supplement_conflict (conflict_id, product_a, product_b, message, created_at) VALUES
@@ -290,7 +290,7 @@ INSERT INTO combo (combo_id, member_id, name, days, created_at, updated_at) VALU
 
 
 -- 9-2. combo_item ---------------------------------------------------
---   SINGLE 만 넣는다 (ERD § 8-11).
+--   SINGLE 만 넣는다.
 INSERT INTO combo_item (combo_id, product_id, sort_order) VALUES
     (1,  5, 1), (1,  6, 2), (1, 14, 3), (1, 16, 4),   -- 비타민C · 비타민D3 · 오메가3 · 루테인
     (2, 11, 1), (2, 12, 2), (2, 38, 3),               -- 마그네슘 · 아연 · ZMA
@@ -344,7 +344,7 @@ INSERT INTO payment (payment_id, order_id, method, amount, pay_status, paid_at, 
 
 -- 13. delivery ------------------------------------------------------
 --   3번은 주문이 취소됐는데 배송 상태가 '결제완료' 로 남아 있다.
---   화면에서는 orders.order_status 를 먼저 읽어 '취소' 로 표시한다 (ERD § 7 취소 주문 조회).
+--   화면에서는 orders.order_status 를 먼저 읽어 '취소' 로 표시한다.
 INSERT INTO delivery (delivery_id, order_id, status, courier, tracking_no,
                       paid_at, ready_at, shipped_at, delivered_at) VALUES
     (1, 1, '배송완료', '샌드박스택배', '1234567890', '2026-10-20 14:03:10', '2026-10-21 10:00:00', '2026-10-22 08:30:00', '2026-10-23 15:20:00'),
@@ -388,8 +388,8 @@ INSERT INTO qna (qna_id, member_id, product_id, question, is_secret, answer, cre
 
 -- 17. admin_log -----------------------------------------------------
 --   delivery_history 와 목적이 다르다 — 저쪽은 "배송이 어떻게 흘렀나",
---   이쪽은 "누가 무엇을 건드렸나". action 어휘는 ERD § 3 admin_log 고정 목록을 쓴다.
---   ★ 역할 격리(ERD § 8-8): 관리자(ADMIN)의 조작만 기록하고 USER 는 기록하지 않는다.
+--   이쪽은 "누가 무엇을 건드렸나". action 어휘는 정해진 목록만 쓴다.
+--   ★ 역할 격리: 관리자(ADMIN)의 조작만 기록하고 USER 는 기록하지 않는다.
 --     고객 본인 취소 · 조합 저장은 admin_log 에 남지 않는다. 9번은 관리자가 취소한 건이다.
 INSERT INTO admin_log (log_id, member_id, action, target_table, target_id, detail, created_at) VALUES
     ( 1, 1, 'PRODUCT_CREATE',        'product',             30,   '가르시니아 캄보지아 등록',                                    '2026-09-12 11:00:00'),
