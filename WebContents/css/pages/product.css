@@ -2,7 +2,7 @@
 
 /*
   상품 — 목록, 상세
-  소유 접두어: prod_* (DECISIONS.md D-09)
+  소유 접두어: prod_*
   사용 중: prod_filter (list) /
            prod_detail · prod_gallery · prod_info · prod_price · prod_spec ·
            prod_buy · prod_days · prod_days_label · prod_days_total · prod_actions · prod_wish ·

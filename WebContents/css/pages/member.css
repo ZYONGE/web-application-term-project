@@ -2,7 +2,7 @@
 
 /*
   회원 — 로그인, 회원가입
-  소유 접두어: member_* (DECISIONS.md D-09)
+  소유 접두어: member_*
   사용 중: member_box (login.jsp · join.jsp 의 formtable_form 에 함께 붙는다) /
            member_idrow · member_ok · member_ng (join.jsp 아이디 중복확인)
 

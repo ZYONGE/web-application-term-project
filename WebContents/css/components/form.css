@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  입력폼 — 소유 접두어: formtable, field* (DECISIONS.md D-09)
+  입력폼 — 소유 접두어: formtable, field*
   사용 중: formtable / formtable_form / field / field_help / required / btnstyle
 
   폼은 table 마크업을 쓴다 (D-11). th = 레이블, td = 입력.

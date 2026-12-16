@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  장바구니 — 소유 접두어: cart_* (DECISIONS.md D-09)
+  장바구니 — 소유 접두어: cart_*
   사용 중: cart_table (listtable 과 함께) / cart_sum (formtable 과 함께) /
            cart_notice (섭취 일수가 다른 줄 안내)
   경고 박스는 components/warnbox.css 가 정한다 — 장바구니는 자리만 내준다.

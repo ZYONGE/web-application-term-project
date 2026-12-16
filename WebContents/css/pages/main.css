@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  메인 페이지 — 소유 접두어: main_* (DECISIONS.md D-09)
+  메인 페이지 — 소유 접두어: main_*
   사용 중: main_banner_* · main_notice · main_track · main_new (main/index.jsp) / main_maintenance (maintenance.jsp)
 
   순서: 기획전 배너(main_banner) → 트랙 패키지 → 새로 들어온 영양제 → 공지(맨 아래)

@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  버튼 — 소유 접두어: btn* (DECISIONS.md D-09)
+  버튼 — 소유 접두어: btn*
   사용 중인 변종: btn / btn_primary / btn_sub / btn_danger / btn_small  (+ 상태 on)
 
   JSP 는 <button class="btn"> 과 <a class="btn"> 두 형태로 쓴다.

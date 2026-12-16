@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  탭 — 소유 접두어: tab* (DECISIONS.md § 2 · IMPACT K12)
+  탭 — 소유 접두어: tab*
   사용 중: tab (묶음, data-tab) / tab_list / tab_btn (+on) / tab_panel (+on)
            — custom/index.jsp 조합 탭의 분류 탭
 

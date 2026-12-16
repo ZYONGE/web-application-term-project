@@ -1,5 +1,5 @@
 /*
-  상품 상세 탭 (product/view.jsp 의 [data-prod-tabs]) — JSP 배선 트랙 소유
+  상품 상세 탭 (product/view.jsp 의 [data-prod-tabs])
 
   - 탭을 누르면 해당 구역(#tab-detail · #tab-review · #tab-qna)으로 부드럽게 이동한다.
   - 스크롤하면 지금 보고 있는 구역의 탭에 on 을 붙인다.

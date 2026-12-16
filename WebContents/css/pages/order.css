@@ -2,7 +2,7 @@
 
 /*
   주문 — 주문서, 주문완료, 주문내역, 주문상세
-  소유 접두어: order_* (DECISIONS.md D-09)
+  소유 접두어: order_*
   사용 중: order_form · order_method (form.jsp) / order_timeline (view.jsp)
 */
 

@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  조합 탭 (/custom) — 소유 접두어: custom_* (DECISIONS.md § 2 · IMPACT K12)
+  조합 탭 (/custom) — 소유 접두어: custom_*
   사용 중: custom (폼 = 3분할 격자) / custom_tabs / custom_list / custom_table / custom_more /
            custom_summary / custom_count / custom_picked / custom_picked_name / custom_picked_price / custom_picked_warn /
            custom_days / custom_days_label / custom_sum / custom_actions / custom_save /

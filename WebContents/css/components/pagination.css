@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  페이지네이션 — 소유 접두어: paging* (DECISIONS.md D-09)
+  페이지네이션 — 소유 접두어: paging*
   사용 중: paging / paging_num / paging_prev / paging_next / paging_info / on
   마크업은 common/paging.jsp 가 내보낸다.
 */

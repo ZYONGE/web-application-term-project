@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  상품 카드 — 소유 접두어: prodcard*, prodlist (DECISIONS.md D-09)
+  상품 카드 — 소유 접두어: prodcard*, prodlist
   사용 중: prodlist / prodcard / prodcard_thumb / prodcard_name / prodcard_price / prodcard_badge
 
   1200px 폭에 4열 격자. 썸네일은 정사각형 자리를 먼저 잡아 두므로

@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  목록 테이블 — 소유 접두어: listtable*, col_* (DECISIONS.md D-09)
+  목록 테이블 — 소유 접두어: listtable*, col_*
   사용 중: listtable / listtable_head / empty / col_* 13종 / qna_answer (임시 귀속)
 
   실습 관례(#mylist · #qaboard)의 "상단 굵은 선 + 줄 구분선" 을 승계한다.
@@ -42,7 +42,7 @@
 	background-color: var(--color-primary-light);
 }
 
-/*주문 불가 줄 — 지우지 않고 표시만 한다 (CRUD.md § 2)*/
+/*주문 불가 줄 — 지우지 않고 표시만 한다*/
 .listtable tr.soldout td {
 	color: var(--color-text-weak);
 	text-decoration: line-through;
@@ -143,7 +143,7 @@
 /*
   답변 블록 — 문의 목록의 질문 칸 안에 들어간다.
   ⚠ admin/qna · mypage/qna · product/view 세 페이지가 함께 쓰는데
-    DECISIONS.md D-09 의 어느 접두어에도 속하지 않는다. 임시로 여기에 둔다 (STATUS C5).
+    한 페이지 전용 파일이 아니라 공용인 여기에 둔다.
 */
 .qna_answer {
 	margin-top: var(--space-sm);

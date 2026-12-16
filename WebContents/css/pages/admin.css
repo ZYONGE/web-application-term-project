@@ -2,7 +2,7 @@
 
 /*
   관리자 콘솔 — 상품/주문/회원/문의/리뷰/공지 관리
-  소유 접두어: admin_* (DECISIONS.md D-09)
+  소유 접두어: admin_*
 
   틀:  admin_layout ┬ admin_side (왼쪽 메뉴, common/adminnav.jsp)
                     └ admin_main (화면 본문, footer.jsp 가 닫는다)

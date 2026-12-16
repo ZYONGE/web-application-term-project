@@ -2,7 +2,7 @@
 
 /*
   공통 레이아웃 — wrap · page_header · page_nav · page_content · page_footer
-  소유 접두어: wrap, container, page_* (DECISIONS.md D-09)
+  소유 접두어: wrap, container, page_*
 
   header.jsp 의 마크업 순서는 그대로 두고 격자(grid)로 자리만 잡는다.
 

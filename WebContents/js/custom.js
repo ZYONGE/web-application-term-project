@@ -1,5 +1,5 @@
 /*
-  섭취 일수 선택 · 조합 탭 즉시 계산 — JSP 배선 트랙 소유 (IMPACT K11)
+  섭취 일수 선택 · 조합 탭 즉시 계산
 
   ★ 여기서 하는 계산은 편의일 뿐이다. 합계 · 경고 · 담기 가능 여부의 판정은
     담을 때 서버(CartServlet · ConflictDAO)가 다시 한다.
@@ -178,7 +178,7 @@
 		document.getElementById("customWarn").hidden = hits === 0;
 		document.getElementById("customWarnOk").hidden = !(hits === 0 && picked.length > 0);
 
-		/* 조합 상태를 URL 에 둔다 — 새로고침 · 링크 공유 (IMPACT K3) */
+		/* 조합 상태를 URL 에 둔다 — 새로고침 · 링크 공유 */
 		var url = ctx + "/custom?pick=" + idList.join(",") + "&days=" + days;
 		var share = document.getElementById("customShare");
 		share.href = url;
@@ -249,7 +249,7 @@
 				event.preventDefault();
 				return;
 			}
-			/* 같은 이름이 있으면 덮어쓸지 묻는다 (ERD § 7.1 조합 저장) */
+			/* 같은 이름이 있으면 덮어쓸지 묻는다 */
 			var overwrite = document.getElementById("comboOverwrite");
 			overwrite.value = "";
 			var names = document.querySelectorAll("[data-combo-name]");

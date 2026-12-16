@@ -1,11 +1,11 @@
 @charset "utf-8";
 
 /*
-  팝업 / 토스트 — 소유 접두어: popup*, toast* (DECISIONS.md D-09)
+  팝업 / 토스트 — 소유 접두어: popup*, toast*
   사용 중: popup / popup_form / popup_head / popup_body / popup_foot / popup_close
            toast / toast_error
 
-  팝업은 HTML 표준 <dialog> + showModal() 인페이지 모달이다 (DECISIONS § 4).
+  팝업은 HTML 표준 <dialog> + showModal() 인페이지 모달이다.
   라우팅 페이지와 팝업을 구분해 만든다는 원칙이 화면에서도 보이도록
   머리 · 몸 · 발 세 칸으로 나눈다.
 */

@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /*
-  디자인 토큰 — :root 단일 정의 지점 (DECISIONS.md D-02)
+  디자인 토큰 — :root 단일 정의 지점
 
   ★ 컨셉 적용 단계 (2026-11-17) — 브랜드 "필살기 (Pill + 필살기)".
     개인 맞춤 영양제 조합 쇼핑몰. 다크틸(신뢰·헬시) + 볼트옐로우(번개·필살기 임팩트).
@@ -43,7 +43,7 @@
 	--tone-off-text: #6B6B6B;       /* 숨김 · 탈퇴 */
 	--tone-off-bg: #EFEFEF;
 
-	/*타이포 — 실습 관례 기준값 (DECISIONS.md 부록 A)*/
+	/*타이포 — 실습 관례 기준값*/
 	--font-base: "Pretendard", "Apple SD Gothic Neo", "맑은 고딕", "나눔고딕", "돋움", Dotum, sans-serif;
 	--font-size-base: 15px;
 	--font-size-small: 13px;
